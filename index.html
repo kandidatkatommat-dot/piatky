@@ -294,6 +294,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <span id="who">Výkaz vyučovacích hodín</span>
     </div>
     <span class="mode" id="modeBadge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Režim učiteľa</span>
+    <button class="iconbtn" id="loginBtn" data-act="login" aria-label="Režim učiteľa – zápis" title="Režim učiteľa – zápis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button>
     <button class="iconbtn" id="themeBtn" aria-label="Prepnúť tému"></button>
   </header>
 
@@ -469,6 +470,7 @@ function render() {
   $('#who').textContent = `${data.ucitel} · šk. rok ${data.skolskyRok}`;
   $('#modeBadge').classList.toggle('on', !!token);
   $('#editBtn').textContent = token ? 'Odhlásiť režim učiteľa' : 'Režim učiteľa';
+  $('#loginBtn').style.display = token ? 'none' : '';
   $('#historyLink').href = `https://github.com/${CFG.owner}/${CFG.repo}/commits/${CFG.branch}/${CFG.path}`;
   $('#updated').textContent = data.upravene ? `Naposledy aktualizované ${new Date(data.upravene).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}` : 'Zatiaľ bez zápisov';
   renderBanner(); renderHero(); renderPay(); renderList(); renderYear();
@@ -671,7 +673,9 @@ function openDay(ds) {
   if (!token) {
     const les = data.rozvrh.map(l => `<div class="les ro${x.lessons.includes(l.c) ? ' on' : ''}"><b>${l.c}</b><div class="p">${esc(l.predmet)}<small>${esc(l.trieda)}</small></div><div class="r"><span class="tm">${l.od}–${l.do}</span><span class="chk">${IC.ok}</span></div></div>`).join('');
     const tm = times(x.e) ? `<div class="note-ro"><b>Príchod ${esc(x.e.prichod || '–')} · Odchod ${esc(x.e.odchod || '–')}</b>${dur(x.e.prichod, x.e.odchod) ? ` · v škole ${dur(x.e.prichod, x.e.odchod)}` : ''}</div>` : '';
-    openSheet(`${head}${tm}${x.e?.pozn ? `<div class="note-ro">${esc(x.e.pozn)}</div>` : ''}<p class="lbl">Vyučovacie hodiny · ${x.hours} h${x.extra ? ` (+${x.extra} navyše)` : ''}</p><div class="lessons">${les}</div>`);
+    openSheet(`${head}${tm}${x.e?.pozn ? `<div class="note-ro">${esc(x.e.pozn)}</div>` : ''}<p class="lbl">Vyučovacie hodiny · ${x.hours} h${x.extra ? ` (+${x.extra} navyše)` : ''}</p><div class="lessons">${les}</div>
+      <div class="state" style="margin-top:4px"><span class="sp">Toto je náhľad len na čítanie. Zapisovať môže učiteľ po prihlásení.</span></div>
+      <div class="sh-actions"><button class="btn" data-act="close">Zavrieť</button><button class="btn primary" data-act="login">Som učiteľ – zapisovať</button></div>`);
     return;
   }
   const lock = data.uzavrete[ds.slice(0, 7)];
@@ -802,6 +806,7 @@ document.addEventListener('click', async ev => {
     case 'open': openDay(ds); break;
     case 'goto': flashDate = ds; setMonth(ds.slice(0, 7)); openDay(ds); break;
     case 'close': closeSheet(); break;
+    case 'login': openToken(); break;
     case 'arrive': {
       const t = nowHM();
       await commit([{ t: 'merge', ds, v: { prichod: t } }], `${ds}: príchod ${t}`);
