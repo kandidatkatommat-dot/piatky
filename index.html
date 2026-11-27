@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Piatky</title>
 <meta name="description" content="Odučené piatky a vyučovacie hodiny na jednom mieste.">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0C" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,235 +15,257 @@
 <meta name="apple-mobile-web-app-title" content="Piatky">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f2f2f7; --card:#ffffff; --fill:#f2f2f7; --fill2:#e9e9ef; --line:rgba(60,60,67,.12);
-  --text:#1c1c1e; --muted:#6e6e73; --faint:#aeaeb2;
-  --brand:#16a34a; --brand-ink:#ffffff;
-  --ok:#34c759; --part:#30b0c7; --vac:#007aff; --sick:#ff3b30; --cancel:#af52de; --off:#8e8e93; --todo:#ff9500;
-  --bar:rgba(255,255,255,.78);
-  --sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12);
+  --bg:#F6F4EF; --card:#FFFFFF; --fill:#F1EEE7; --track:#ECE8DF; --line:#EFECE4; --line2:#E7E3DA;
+  --text:#1B1A17; --muted:#6B675E; --faint:#8A857A;
+  --ink:#1B1A17; --ink-text:#F6F4EF; --ink-muted:#B9B4A8;
+  --ok:#1E9E5A; --ok-soft:#E3F2E8; --ok-text:#146C3E; --extra:#0A8F8F;
+  --vac:#E59A1F; --vac2:#F6D7A3; --sick:#D9534F; --cancel:#7A7F8A; --hol:#6E56CF; --todo:#C9C3B6;
+  --bar:rgba(255,255,255,.92); --scrim:rgba(40,36,28,.45);
+  --sh:0 1px 2px rgba(40,35,20,.04),0 10px 30px -16px rgba(40,35,20,.18);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#000000; --card:#1c1c1e; --fill:#2c2c2e; --fill2:#3a3a3c; --line:rgba(84,84,88,.45);
-    --text:#f5f5f7; --muted:#98989f; --faint:#636366;
-    --brand:#30d158; --brand-ink:#062b12;
-    --ok:#30d158; --part:#40c8e0; --vac:#0a84ff; --sick:#ff453a; --cancel:#bf5af2; --off:#8e8e93; --todo:#ff9f0a;
-    --bar:rgba(28,28,30,.78); --sh:none; color-scheme:dark;
+    --bg:#0E0E0C; --card:#181816; --fill:#23221F; --track:#2B2A26; --line:#262522; --line2:#2E2D29;
+    --text:#F3F1EA; --muted:#A6A195; --faint:#7D786D;
+    --ink:#F3F1EA; --ink-text:#0E0E0C; --ink-muted:#4A473F;
+    --ok:#3DDC84; --ok-soft:rgba(61,220,132,.14); --ok-text:#7BEAAC; --extra:#2ED3C6;
+    --vac:#FFB547; --vac2:#6B4E1E; --sick:#FF6B66; --cancel:#8E94A0; --hol:#9B87F5; --todo:#4A4842;
+    --bar:rgba(30,30,27,.88); --scrim:rgba(0,0,0,.6); --sh:none; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#000000; --card:#1c1c1e; --fill:#2c2c2e; --fill2:#3a3a3c; --line:rgba(84,84,88,.45);
-  --text:#f5f5f7; --muted:#98989f; --faint:#636366;
-  --brand:#30d158; --brand-ink:#062b12;
-  --ok:#30d158; --part:#40c8e0; --vac:#0a84ff; --sick:#ff453a; --cancel:#bf5af2; --off:#8e8e93; --todo:#ff9f0a;
-  --bar:rgba(28,28,30,.78); --sh:none; color-scheme:dark;
+  --bg:#0E0E0C; --card:#181816; --fill:#23221F; --track:#2B2A26; --line:#262522; --line2:#2E2D29;
+  --text:#F3F1EA; --muted:#A6A195; --faint:#7D786D;
+  --ink:#F3F1EA; --ink-text:#0E0E0C; --ink-muted:#4A473F;
+  --ok:#3DDC84; --ok-soft:rgba(61,220,132,.14); --ok-text:#7BEAAC; --extra:#2ED3C6;
+  --vac:#FFB547; --vac2:#6B4E1E; --sick:#FF6B66; --cancel:#8E94A0; --hol:#9B87F5; --todo:#4A4842;
+  --bar:rgba(30,30,27,.88); --scrim:rgba(0,0,0,.6); --sh:none; color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-feature-settings:"cv11","ss01";min-height:100vh;overflow-x:hidden}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:hidden;transition:background .3s}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.d{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.03em}
 .num{font-variant-numeric:tabular-nums}
-.wrap{max-width:1040px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+.wrap{max-width:1080px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 20px calc(120px + env(safe-area-inset-bottom))}
 
-/* top bar */
-.top{display:flex;align-items:flex-end;gap:10px;padding:8px 0 14px}
+/* header */
+.top{display:flex;align-items:flex-end;gap:8px;padding:6px 0 18px}
 .top .tt{flex:1;min-width:0}
-.top .eyebrow{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.top h1{margin:2px 0 0;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.03em;text-transform:capitalize}
-.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:var(--sh);color:var(--text);flex:none;transition:transform .15s}
-.ib:active{transform:scale(.9)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.top h1{margin:2px 0 0;font-size:clamp(32px,10vw,42px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1;font-weight:800;letter-spacing:-.035em;text-transform:capitalize}
+.ib{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line2);color:var(--text);flex:none;transition:transform .15s}
+.ib:active{transform:scale(.92)}
 .ib svg{width:19px;height:19px}
 .ib:disabled{opacity:.35}
 
-/* cards & layout */
-.card{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:18px;margin-bottom:14px}
-.card.flush{padding:0;overflow:hidden}
-.sec{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:22px 4px 8px;display:flex;justify-content:space-between;align-items:center}
-.sec button{text-transform:none;letter-spacing:0;color:var(--brand);font-weight:600;font-size:14px}
-.cols{display:grid;gap:0 18px}
-@media(min-width:900px){.cols{grid-template-columns:1fr 1fr;align-items:start}.cols>.sec:first-child{margin-top:0}}
-.view{animation:fade .35s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+/* layout */
+.card{background:var(--card);border-radius:28px;padding:22px;margin-bottom:16px;box-shadow:var(--sh)}
+.card.flush{padding:0;overflow:hidden;border-radius:22px}
+.sec{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:24px 4px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.sec button,.sec a{text-transform:none;letter-spacing:0;color:var(--ok-text);font-weight:600;font-size:14px;text-decoration:none}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 22px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.cols>div>.sec:first-child{margin-top:0}}
+.view{animation:fade .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 20px;border-radius:14px;font-weight:600;font-size:16px;background:var(--fill);transition:transform .12s,opacity .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 16px;border-radius:14px;font-weight:600;font-size:14.5px;background:var(--card);border:1px solid var(--line2);transition:transform .12s}
 .btn:active{transform:scale(.97)}
-.btn svg{width:19px;height:19px}
-.btn.pri{background:var(--brand);color:var(--brand-ink)}
-.btn.sm{height:36px;padding:0 14px;font-size:14px;border-radius:11px}
-.btn.wide{width:100%}
-.btn.ghost{background:transparent;color:var(--brand)}
-.btn.warn{background:var(--todo);color:#fff}
+.btn svg{width:18px;height:18px}
+.btn.ink{background:var(--ink);color:var(--ink-text);border-color:transparent}
+.btn.big{height:62px;border-radius:20px;font-size:17px;width:100%}
+.btn.sm{height:38px;padding:0 13px;font-size:13.5px;border-radius:12px}
+.btn.fill{background:var(--fill);border-color:transparent}
 .btn[disabled]{opacity:.4;pointer-events:none}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2{display:flex;gap:8px;width:100%}
+.row2 .btn{flex:1}
+.hold{position:relative;overflow:hidden;isolation:isolate}
+.hold::before{content:"";position:absolute;inset:0;background:var(--ok);transform:scaleX(0);transform-origin:left;z-index:-1;transition:transform .2s ease}
+.hold.holding::before{transform:scaleX(1);transition:transform .6s linear}
+.hint{font-size:12px;color:var(--faint);text-align:center;margin-top:-4px}
+
+/* ring */
+.ring{display:block;transform:rotate(-90deg);overflow:visible}
+.ring circle{fill:none;stroke-linecap:round;transition:stroke .3s,opacity .3s}
+.ring.anim circle{animation:draw .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes draw{from{stroke-dasharray:0 999}}
 
 /* today hero */
-.hero{display:flex;gap:18px;align-items:center}
-.ring{position:relative;width:118px;height:118px;flex:none}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
-.ring .bg{stroke:var(--fill)}
-.ring .fg{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
-.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1}
-.ring .c b{font-size:30px;font-weight:800;letter-spacing:-.03em}
-.ring .c small{display:block;font-size:12px;color:var(--muted);margin-top:4px;font-weight:500}
-.hero .info{min-width:0;flex:1}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--brand)) 15%,transparent);color:var(--c,var(--brand))}
-.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 20px 20px}
+.bigring{position:relative;width:236px;height:236px}
+.bigring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.bigring .c b{font-size:76px;font-weight:800;letter-spacing:-.05em;line-height:.9}
+.bigring .c b span{font-size:30px;color:var(--faint);letter-spacing:-.02em}
+.bigring .c small{font-size:13px;color:var(--muted);margin-top:6px;font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--ok)) 15%,transparent);color:var(--c,var(--ok-text));font-size:13px;font-weight:600}
+.pill i{width:8px;height:8px;border-radius:4px;background:var(--c,var(--ok))}
 .pill.live i{animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.25}}
-.hero h2{margin:8px 0 2px;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
-.hero p{margin:0;color:var(--muted);font-size:15px}
-.hero-actions{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:18px}
+.h-title{font-size:18px;font-weight:600;letter-spacing:-.01em;text-align:center}
+.h-sub{font-size:14px;color:var(--muted);text-align:center;margin-top:2px}
 
-/* grouped list */
-.li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 16px;min-height:64px;width:100%;text-align:left;position:relative}
-.li+.li::before{content:"";position:absolute;top:0;left:68px;right:0;border-top:.5px solid var(--line)}
+/* rows */
+.li{display:flex;align-items:center;gap:14px;padding:13px 16px;width:100%;text-align:left;position:relative;color:inherit;text-decoration:none}
+.li+.li{border-top:1px solid var(--line)}
 button.li:active{background:var(--fill)}
-.li .dt{width:40px;text-align:center;line-height:1}
-.li .dt b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em}
-.li .dt span{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase}
-.li .t{font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.li .s{font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.li .m{min-width:0}
-.li .r{display:flex;align-items:center;gap:8px;color:var(--faint)}
-.li .r svg{width:16px;height:16px}
-.li .r .btn{color:var(--text)}
-.li .r .btn.pri{color:var(--brand-ink)}
-.li .h{font-weight:700;font-size:15px;color:var(--text)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block;flex:none}
-.dot.ring2{background:transparent;border:2px solid var(--c)}
-.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--fill);color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-.tag.now{background:var(--text);color:var(--card)}
-.li.future{opacity:.5}
+.li .m{flex:1;min-width:0}
+.li .t{font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.li .s{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .h{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--ink);color:var(--ink-text);text-transform:uppercase;letter-spacing:.04em}
+.tag.soft{background:var(--fill);color:var(--muted)}
+.li.future{opacity:.55}
 
-/* lessons timeline */
-.les{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:11px 16px;position:relative}
-.les+.les::before{content:"";position:absolute;top:0;left:56px;right:0;border-top:.5px solid var(--line)}
-.les .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--fill);color:var(--muted)}
+.les{display:flex;align-items:center;gap:14px;padding:13px 16px;position:relative}
+.les+.les{border-top:1px solid var(--line)}
+.les .n{width:30px;height:30px;border-radius:15px;display:grid;place-items:center;font-size:14px;font-weight:700;flex:none;background:var(--fill);color:var(--muted)}
+.les .n svg{width:14px;height:14px}
 .les.done .n{background:var(--ok);color:#fff}
-.les.now .n{background:var(--brand);color:var(--brand-ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 25%,transparent)}
-.les .p{font-weight:600;font-size:15px;line-height:1.25}
-.les .p small{display:block;font-weight:400;color:var(--muted);font-size:13px}
-.les .tm{font-size:13.5px;color:var(--muted)}
-.les.now .tm{color:var(--brand);font-weight:600}
+.les.now{background:color-mix(in srgb,var(--fill) 70%,transparent)}
+.les.now .n{background:var(--ink);color:var(--ink-text);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.les.later{opacity:.6}
+.les .p{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.25}
+.les .p small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.les .tm{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.les.now .tm{color:var(--ok-text);font-weight:700}
+.les .prog{position:absolute;left:0;bottom:0;height:3px;background:var(--ok);border-radius:0 2px 2px 0}
 
-/* month summary */
-.mnav{display:flex;align-items:center;gap:8px}
-.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.big2 .k{font-size:13px;color:var(--muted);font-weight:500}
-.big2 .v{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
-.big2 .v small{font-size:18px;color:var(--muted);font-weight:600;letter-spacing:-.01em;margin-left:2px}
-.segbar{display:flex;gap:4px;margin:16px 0 6px;height:12px}
-.segbar i{flex:1;border-radius:4px;background:var(--c);transform-origin:left;animation:grow .6s cubic-bezier(.2,.8,.2,1) both}
-.segbar i.todo{background:transparent;box-shadow:inset 0 0 0 2px var(--todo)}
-.segbar i.future{background:var(--fill)}
-@keyframes grow{from{transform:scaleX(0)}}
-.seglbl{display:flex;gap:4px}
-.seglbl span{flex:1;font-size:11px;color:var(--muted);text-align:center;font-weight:500}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:10px;background:var(--fill);font-size:13.5px;font-weight:600}
-.chip b{font-weight:800}
-.note{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;font-size:14.5px;font-weight:500;margin-top:14px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c)}
+/* month */
+.big{display:flex;align-items:flex-end;gap:12px}
+.big .v{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:112px;font-weight:800;letter-spacing:-.06em;line-height:.82;font-variant-numeric:tabular-nums}
+.big .l{padding-bottom:6px}
+.big .l b{display:block;font-size:17px;font-weight:700;line-height:1.15}
+.big .l small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.mrings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:22px}
+.mrings button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;border-radius:14px}
+.mrings button:active{background:var(--fill)}
+.mrings span{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.mrings span.today{background:var(--ink);color:var(--ink-text);padding:0 7px;border-radius:7px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:10px;background:var(--fill);font-size:13px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:5px;flex:none;background:var(--c)}
+.dot.vac{background:repeating-linear-gradient(135deg,var(--vac) 0 2px,var(--vac2) 2px 4px)}
+.dot.out{background:transparent;border:2px solid var(--c)}
+.note{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:600;margin-top:16px;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
 .note svg{width:18px;height:18px;flex:none}
 .note span{flex:1}
-.note button{font-weight:700;font-size:14px}
-.paytxt{margin:0 0 14px;font-size:15.5px;line-height:1.55}
-.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.acts .btn{height:44px;font-size:14px;padding:0 8px}
+.note button{font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.milestone{background:var(--ink);color:var(--ink-text);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px;margin-bottom:16px;animation:fade .5s .15s both}
+.milestone .ic{width:40px;height:40px;border-radius:20px;background:var(--ok);display:grid;place-items:center;flex:none;color:#fff}
+.milestone .ic svg{width:20px;height:20px}
+.milestone b{display:block;font-size:17px}
+.milestone small{display:block;font-size:13px;color:var(--ink-muted)}
+.milestone .btn{background:var(--bg);color:var(--text);border:0;height:52px;font-size:16px;font-weight:700}
+.paytxt{margin:0 0 16px;font-size:15.5px;line-height:1.6}
+.bars{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
+.bars div{display:flex;align-items:center;gap:10px;font-size:14px}
+.bars span{flex:1;min-width:0}
+.bars i{width:110px;height:6px;border-radius:3px;background:var(--fill);overflow:hidden;flex:none}
+.bars i em{display:block;height:6px;background:var(--ok);border-radius:3px;transform-origin:left;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+.bars b{width:36px;text-align:right;font-variant-numeric:tabular-nums}
+@keyframes grow{from{transform:scaleX(0)}}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 
 /* year */
-.yr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.yr .v{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
-.yr .k{font-size:12.5px;color:var(--muted)}
-.heat{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:4px}
-.hc{display:flex;flex-direction:column;gap:5px;align-items:stretch}
-.hc>button{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;padding:2px 0 4px}
-.hc.cur>button{color:var(--text)}
-.cell{height:26px;border-radius:7px;background:var(--c);animation:pop .4s cubic-bezier(.2,1.4,.4,1) both}
-.cell.todo{background:transparent;box-shadow:inset 0 0 0 2px var(--todo)}
-.cell.future{background:var(--fill)}
-.cell.today{outline:2px solid var(--text);outline-offset:1px}
-@keyframes pop{from{transform:scale(.4);opacity:0}}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.pbar{height:10px;border-radius:5px;background:var(--fill);margin-top:20px;overflow:hidden}
+.pbar i{display:block;height:10px;border-radius:5px;background:var(--ok);transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.stats3 b{display:block;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.stats3 b small{font-size:15px;color:var(--faint)}
+.stats3 span{font-size:12px;color:var(--muted)}
+.yrow{display:flex;align-items:center;gap:8px;padding:9px 16px;width:100%;text-align:left}
+.yrow+.yrow{border-top:1px solid var(--line)}
+.yrow .mn{width:68px;font-size:14px;font-weight:600;flex:none;text-transform:capitalize}
+.yrow .rs{display:flex;gap:5px;flex:1}
+.yrow .hh{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;width:42px;text-align:right}
+.yrow.cur{background:color-mix(in srgb,var(--fill) 70%,transparent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:4px 4px 0;font-size:13px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.prog{height:6px;border-radius:3px;background:var(--fill);overflow:hidden;width:64px}
-.prog i{display:block;height:100%;background:var(--ok);border-radius:3px}
 
 /* tab bar */
-.tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:6px;border-radius:22px;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 10px 30px -8px rgba(0,0,0,.25),0 0 0 .5px var(--line)}
-.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px;padding:7px 10px 6px;border-radius:16px;font-size:11.5px;font-weight:600;color:var(--muted);transition:background .2s,color .2s}
-.tabbar button svg{width:23px;height:23px}
-.tabbar button.on{background:var(--fill);color:var(--text)}
+.tabbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:6px;border-radius:26px;background:var(--bar);border:1px solid var(--line2);backdrop-filter:saturate(170%) blur(18px);-webkit-backdrop-filter:saturate(170%) blur(18px);box-shadow:0 14px 34px -12px rgba(30,25,15,.35)}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;width:88px;padding:8px 0 6px;border-radius:20px;font-size:12px;font-weight:600;color:var(--muted);transition:background .25s,color .25s}
+.tabbar button svg{width:22px;height:22px}
+.tabbar button.on{background:var(--ink);color:var(--ink-text)}
 
 /* sheet */
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40;opacity:0;pointer-events:none;transition:opacity .28s}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:92vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.9,.2,1)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:94vh;overflow:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.9,.2,1)}
 .sheet.on{transform:none}
-@media(min-width:700px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:520px;border-radius:22px;transform:translate(-50%,-47%) scale(.97);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.9,.2,1),opacity .2s;max-height:88vh}.sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
-.grab{width:36px;height:5px;border-radius:3px;background:var(--fill2);margin:0 auto 10px}
-@media(min-width:700px){.grab{display:none}}
-.sh-h{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
-.sh-h h3{margin:0;flex:1;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.sh-h h3 small{display:block;font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}
-.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--card);padding:6px;border-radius:16px;margin-bottom:14px;box-shadow:var(--sh)}
-.seg button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px 8px;border-radius:11px;font-size:11.5px;font-weight:600;color:var(--muted)}
-.seg button i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
-.seg button i svg{width:16px;height:16px}
-.seg button.on{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--text)}
-.seg button.on i{background:var(--c);color:#fff}
-.grp{background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:var(--sh)}
-.grp-h{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 4px 7px;display:flex;justify-content:space-between}
-.grp-h button{text-transform:none;letter-spacing:0;color:var(--brand);font-weight:600;font-size:14px}
-.times{display:grid;grid-template-columns:1fr 1fr}
-.times label{padding:12px 16px;display:flex;flex-direction:column;gap:2px}
-.times label+label{border-left:.5px solid var(--line)}
-.times span{font-size:13px;color:var(--muted);font-weight:500;display:flex;justify-content:space-between}
-.times span button{color:var(--brand);font-weight:700;font-size:13px}
-.times input{font:700 26px Inter,sans-serif;letter-spacing:-.02em;color:var(--text);background:transparent;border:0;padding:0;outline:none;width:100%;min-height:34px}
-.chk{display:grid;grid-template-columns:28px 1fr 24px;gap:12px;align-items:center;padding:11px 16px;width:100%;text-align:left;position:relative}
-.chk+.chk::before{content:"";position:absolute;top:0;left:56px;right:0;border-top:.5px solid var(--line)}
-.chk .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--fill);color:var(--muted)}
-.chk .p{font-weight:600;font-size:15px;line-height:1.25}
-.chk .p small{display:block;font-weight:400;color:var(--muted);font-size:13px}
-.chk .tm{font-size:13px;color:var(--muted)}
-.chk .box{width:24px;height:24px;border-radius:50%;border:2px solid var(--fill2);display:grid;place-items:center;transition:all .15s}
+@media(min-width:720px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:520px;border-radius:28px;transform:translate(-50%,-47%) scale(.97);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.9,.2,1),opacity .2s;max-height:90vh}.sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line2);margin:0 auto 12px}
+@media(min-width:720px){.grab{display:none}}
+.sh-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sh-h .hr{position:relative;width:58px;height:58px;flex:none}
+.sh-h .hr:empty{display:none}
+.sh-h .hr b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800}
+@media(max-width:480px){.hide-s{display:none}}
+.sh-h h3{margin:0;flex:1;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.sh-h h3 small{display:block;font-family:Inter,sans-serif;font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0;margin-top:2px}
+.stg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.stg button{min-height:66px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:11.5px;font-weight:600;padding:6px 2px;background:var(--fill);border:2px solid transparent;transition:all .18s}
+.stg button .dot{width:14px;height:14px;border-radius:7px}
+.stg button.on{background:var(--card);border-color:var(--c);box-shadow:0 6px 16px -8px rgba(40,35,20,.35)}
+.grp{background:var(--card);border-radius:22px;overflow:hidden;margin-bottom:14px}
+.grp-h{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:4px 4px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.grp-h button{text-transform:none;letter-spacing:0;color:var(--ok-text);font-weight:600;font-size:14px}
+.att{display:flex;align-items:center;gap:18px;padding:16px}
+.att .rw{position:relative;width:112px;height:112px;flex:none}
+.att .rw b{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-weight:800}
+.att .tg{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.att label{display:block;min-width:0}
+.att label span{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted)}
+.att label span button{color:var(--ok-text);font-weight:700;font-size:12px}
+.att input::-webkit-calendar-picker-indicator{display:none}
+.att input{width:100%;border:0;outline:0;background:transparent;padding:0;font:700 30px "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;color:var(--text);min-height:36px}
+.att .full{grid-column:1/-1;height:36px;border-radius:12px;background:var(--fill);font-size:13px;font-weight:600}
+.chk{display:flex;align-items:center;gap:12px;padding:10px 16px;width:100%;text-align:left}
+.chk+.chk{border-top:1px solid var(--line)}
+.chk .n{width:30px;height:30px;border-radius:15px;display:grid;place-items:center;font-size:14px;font-weight:700;flex:none;background:var(--fill);color:var(--faint);transition:all .15s}
+.chk .p{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.25}
+.chk .p small{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.chk .box{width:26px;height:26px;border-radius:13px;display:grid;place-items:center;flex:none;border:2px solid var(--line2);transition:all .15s}
 .chk .box svg{width:14px;height:14px;opacity:0;color:#fff}
+.chk.on .n{background:var(--ok-soft);color:var(--ok-text)}
 .chk.on .box{background:var(--ok);border-color:var(--ok)}
 .chk.on .box svg{opacity:1}
-.chk.on .n{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
-.stepper{display:flex;align-items:center;gap:12px;padding:12px 16px}
-.stepper span{flex:1;font-weight:600;font-size:15px}
-.stepper span small{display:block;font-weight:400;color:var(--muted);font-size:13px}
-.stepper button{width:36px;height:36px;border-radius:50%;background:var(--fill);font-size:20px;font-weight:600}
-.stepper output{min-width:22px;text-align:center;font-weight:800;font-size:18px}
-textarea,input[type=text],input[type=password]{width:100%;font:inherit;font-size:16px;color:var(--text);background:transparent;border:0;padding:14px 16px;resize:none;outline:none;display:block}
+.stepper{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+.stepper span{flex:1;font-size:15px;font-weight:600}
+.stepper span small{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.stepper button{width:40px;height:40px;border-radius:20px;background:var(--fill);font-size:20px;font-weight:600}
+.stepper output{width:26px;text-align:center;font:800 22px "Bricolage Grotesque",Inter,sans-serif;color:var(--extra)}
+.fld{display:block;background:var(--card);border-radius:18px;padding:12px 16px;margin-bottom:14px}
+.fld>span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.fld textarea,.fld input{width:100%;border:0;outline:0;background:transparent;font-size:15px;padding:0;resize:none}
 .sh-foot{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px}
-.steps{margin:0;padding:14px 16px 14px 34px;font-size:15px;line-height:1.5}
+.sh-foot .btn{height:56px;border-radius:18px;font-size:16px}
+.steps{margin:0;padding:16px 18px 16px 36px;font-size:15px;line-height:1.55}
 .steps li{margin-bottom:6px}
 .steps code{background:var(--fill);padding:1px 6px;border-radius:6px;font-size:14px}
-.steps a{color:var(--brand);font-weight:600}
-.opt{display:flex;align-items:center;gap:12px;padding:14px 16px;width:100%;text-align:left;position:relative;font-size:16px}
-.opt+.opt::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--line)}
+.steps a{color:var(--ok-text);font-weight:600}
+.opt{display:flex;align-items:center;gap:12px;padding:15px 16px;width:100%;text-align:left;font-size:16px;color:inherit;text-decoration:none}
+.opt+.opt{border-top:1px solid var(--line)}
 .opt span{flex:1}
-.opt small{color:var(--muted);font-size:14px}
+.opt small{display:block;color:var(--muted);font-size:13.5px}
 .opt svg{width:18px;height:18px;color:var(--faint)}
-.segc{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--fill);padding:3px;border-radius:10px;margin:0 16px 14px}
-.segc button{padding:7px 0;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted)}
+.segc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--fill);padding:4px;border-radius:14px;margin:14px}
+.segc button{padding:9px 0;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted)}
 .segc button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 
-.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:70;background:var(--text);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:600;font-size:14.5px;transition:transform .35s cubic-bezier(.2,1.2,.4,1);max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-150%);z-index:70;background:var(--ink);color:var(--ink-text);padding:12px 18px;border-radius:16px;font-weight:600;font-size:14.5px;transition:transform .35s cubic-bezier(.2,1.2,.4,1);max-width:calc(100% - 32px);text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .toast.on{transform:translate(-50%,0)}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
 .empty{color:var(--muted);text-align:center;padding:28px 16px;font-size:15px}
-.sk{height:160px;border-radius:22px;background:var(--card);animation:pulse 1.2s infinite}
+.sk{height:300px;border-radius:28px;background:var(--card);animation:pulse 1.2s infinite}
+@media(max-width:370px){.top h1{font-size:36px}.big .v{font-size:92px}.tabbar button{width:76px}.bigring{width:210px;height:210px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
-@media(max-width:380px){.top h1{font-size:30px}.big2 .v{font-size:38px}.tabbar button{min-width:72px}.ring{width:100px;height:100px}}
 
 #print{display:none}
 @media print{
@@ -265,12 +287,12 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="wrap">
   <div class="top">
-    <div class="tt"><div class="eyebrow" id="eyebrow">&nbsp;</div><h1 id="title">Piatky</h1></div>
+    <div class="tt"><div class="eyebrow" id="eyebrow">&nbsp;</div><h1 class="d" id="title">Piatky</h1></div>
     <div id="topActions" style="display:flex;gap:8px"></div>
   </div>
   <main id="main"><div class="sk"></div></main>
 </div>
-<nav class="tabbar" id="tabbar"></nav>
+<nav class="tabbar" id="tabbar" aria-label="Hlavná navigácia"></nav>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status"></div>
@@ -297,6 +319,7 @@ const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date
 const MONTHS = ['január','február','marec','apríl','máj','jún','júl','august','september','október','november','december'];
 const MSHORT = ['jan','feb','mar','apr','máj','jún','júl','aug','sep','okt','nov','dec'];
 const MGEN = ['januára','februára','marca','apríla','mája','júna','júla','augusta','septembra','októbra','novembra','decembra'];
+const MLOC = ['januári','februári','marci','apríli','máji','júni','júli','auguste','septembri','októbri','novembri','decembri'];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dm = ds => { const d = parse(ds); return `${d.getDate()}. ${d.getMonth() + 1}.`; };
 const longDate = ds => { const d = parse(ds); return `${d.getDate()}. ${MGEN[d.getMonth()]}`; };
@@ -314,46 +337,40 @@ const dur = (a, b) => { if (!a || !b) return ''; const x = mins(b) - mins(a); re
 const times = e => (e?.prichod || e?.odchod) ? `${e.prichod || '?'} – ${e.odchod || '?'}` : '';
 
 const I = {
-  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-  vac: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-  sick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
-  cancel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg>',
-  off: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.7 6.3 6.8.6-5.2 4.5 1.6 6.7L12 17l-5.9 3.6 1.6-6.7-5.2-4.5 6.8-.6z"/></svg>',
-  today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-  month: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor"/><circle cx="12" cy="14.5" r="1" fill="currentColor"/></svg>',
-  year: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
-  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>',
-  print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7a1 1 0 011-1h14a1 1 0 011 1v7h-3"/><path d="M7 14h10v7H7z"/></svg>',
-  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>',
-  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8"/><path d="M5 12v6.5A1.5 1.5 0 006.5 20h11a1.5 1.5 0 001.5-1.5V12"/></svg>',
-  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>',
   x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
   warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><circle cx="12" cy="16.3" r=".6" fill="currentColor"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   door: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 16l4-4-4-4M14 12H4"/></svg>',
   out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4M15 16l4-4-4-4M19 12H9"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8"/><path d="M5 12v6.5A1.5 1.5 0 006.5 20h11a1.5 1.5 0 001.5-1.5V12"/></svg>',
+  tToday: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8.5" stroke-dasharray="5.2 2.4" stroke-linecap="round"/></svg>',
+  tMonth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  tYear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="3.2"/><circle cx="17" cy="7" r="3.2"/><circle cx="7" cy="17" r="3.2"/><circle cx="17" cy="17" r="3.2"/></svg>',
 };
 
 const ST = {
-  oducene:  { label: 'Odučené',             short: 'Odučené',   c: 'var(--ok)',     ic: 'ok' },
-  ciastocne:{ label: 'Čiastočne odučené',   short: 'Čiastočne', c: 'var(--part)',   ic: 'ok' },
-  dovolenka:{ label: 'Dovolenka',           short: 'Dovolenka', c: 'var(--vac)',    ic: 'vac' },
-  pn:       { label: 'PN / OČR',            short: 'PN / OČR',  c: 'var(--sick)',   ic: 'sick' },
-  odpadlo:  { label: 'Odpadlo (škola)',     short: 'Odpadlo',   c: 'var(--cancel)', ic: 'cancel' },
-  volno:    { label: 'Sviatok / prázdniny', short: 'Sviatok',   c: 'var(--off)',    ic: 'off' },
-  vskole:   { label: 'V škole',             short: 'V škole',   c: 'var(--brand)',  ic: 'today' },
-  nezadane: { label: 'Nezadané',            short: 'Nezadané',  c: 'var(--todo)',   ic: 'warn' },
-  buduce:   { label: 'Naplánované',         short: 'Plán',      c: 'var(--faint)',  ic: 'today' },
+  oducene:  { label: 'Odučené',             short: 'Odučené',   c: 'var(--ok)' },
+  ciastocne:{ label: 'Čiastočne odučené',   short: 'Čiastočne', c: 'var(--ok)' },
+  dovolenka:{ label: 'Dovolenka',           short: 'Dovolenka', c: 'var(--vac)', dot: 'vac' },
+  pn:       { label: 'PN / OČR',            short: 'PN / OČR',  c: 'var(--sick)' },
+  odpadlo:  { label: 'Odpadlo (škola)',     short: 'Odpadlo',   c: 'var(--cancel)', dot: 'out' },
+  volno:    { label: 'Sviatok / prázdniny', short: 'Sviatok',   c: 'var(--hol)' },
+  vskole:   { label: 'V škole',             short: 'V škole',   c: 'var(--ok)' },
+  nezadane: { label: 'Nezapísané',          short: 'Nezapísané',c: 'var(--todo)', dot: 'out' },
+  buduce:   { label: 'Naplánované',         short: 'Plán',      c: 'var(--track)' },
 };
 
 /* ---------- state ---------- */
 let data = null, fridays = [], month = null;
 let tab = BOSS ? 'mesiac' : 'dnes';
 let token = store.get('piatky-token');
-let draft = null, bulkArmed = false;
+let draft = null, bulkArmed = false, animRing = true;
 
 /* ---------- data ---------- */
 async function gh(path, opt = {}) {
@@ -361,6 +378,7 @@ async function gh(path, opt = {}) {
   if (token && !BOSS) headers.Authorization = `Bearer ${token}`;
   return fetch(path.startsWith('http') ? path : `${API}/${path}`, { cache: 'no-store', ...opt, headers });
 }
+const norm = d => { d.zaznamy ||= {}; d.volno ||= {}; d.uzavrete ||= {}; return d; };
 async function loadData() {
   if (!location.hostname.endsWith('.github.io')) return norm(await (await fetch(`data.json?t=${Date.now()}`, { cache: 'no-store' })).json());
   try {
@@ -370,7 +388,6 @@ async function loadData() {
   const r = await fetch(`data.json?t=${Date.now()}`, { cache: 'no-store' });
   return norm(await r.json());
 }
-const norm = d => { d.zaznamy ||= {}; d.volno ||= {}; d.uzavrete ||= {}; return d; };
 function buildFridays() {
   fridays = []; const end = parse(data.koniec);
   for (let d = parse(data.zaciatok); d <= end; d.setDate(d.getDate() + 1)) if (d.getDay() === 5) fridays.push(iso(d));
@@ -412,205 +429,246 @@ function stats(list) {
 }
 const todos = () => fridays.filter(f => f < todayIso() && info(f).st === 'nezadane');
 
+/* ---------- Piatkový kruh ---------- */
+// arcs: 7 × { c: color, o: opacity }, opt: { size, big, partial:{i,f}, anim, label }
+function ring(arcs, opt) {
+  const big = opt.big, r = big ? 100 : 14, sw = big ? 18 : 4.6, vb = big ? 240 : 36, cx = vb / 2;
+  const C = 2 * Math.PI * r, seg = C / arcs.length, g = big ? 7 : 1.15, len = seg - sw - g;
+  const arc = (c, i, l, o) => `<circle cx="${cx}" cy="${cx}" r="${r}" stroke="${c}" stroke-width="${sw}" stroke-dasharray="${l.toFixed(2)} ${(C).toFixed(2)}" stroke-dashoffset="${(-(i * seg + sw / 2 + g / 2)).toFixed(2)}"${o != null ? ` opacity="${o}"` : ''} style="animation-delay:${i * 70}ms"/>`;
+  let s = arcs.map((a, i) => arc(a.c, i, len, a.o)).join('');
+  if (opt.partial) s += arc('var(--ok)', opt.partial.i, Math.max(0.01, len * opt.partial.f), 0.6);
+  return `<svg class="ring${opt.anim ? ' anim' : ''}" width="${opt.size}" height="${opt.size}" viewBox="0 0 ${vb} ${vb}" ${opt.label ? `role="img" aria-label="${esc(opt.label)}"` : 'aria-hidden="true"'}>${s}</svg>`;
+}
+function arcsFor(x) {
+  const n = data.rozvrh.length, T = { c: 'var(--track)' };
+  const all = (c, o) => Array.from({ length: n }, () => ({ c, o }));
+  switch (x.st) {
+    case 'oducene': case 'ciastocne': return data.rozvrh.map(l => x.lessons.includes(l.c) ? { c: 'var(--ok)' } : T);
+    case 'dovolenka': return all('var(--vac)');
+    case 'pn': return all('var(--sick)');
+    case 'odpadlo': return all('var(--cancel)', .55);
+    case 'volno': return all('var(--hol)', .5);
+    case 'nezadane': return all('var(--todo)');
+    case 'vskole': { const now = nowHM(); return data.rozvrh.map(l => l.do <= now ? { c: 'var(--ok)' } : T); }
+    default: return all('var(--track)');
+  }
+}
+const miniRing = (ds, size = 40) => { const x = info(ds); return ring(arcsFor(x), { size, label: `${dm(ds)} ${ST[x.st].label}` }); };
+
 /* ---------- shell ---------- */
 function render() {
   if (!data) return;
   renderTop(); renderTabbar();
-  const m = $('#main');
-  m.innerHTML = `<div class="view">${tab === 'dnes' ? viewDnes() : tab === 'mesiac' ? viewMesiac() : viewRok()}</div>`;
-  requestAnimationFrame(() => document.querySelectorAll('.ring .fg').forEach(c => c.style.strokeDashoffset = c.dataset.off));
+  $('#main').innerHTML = `<div class="view">${tab === 'dnes' ? viewDnes() : tab === 'mesiac' ? viewMesiac() : viewRok()}</div>`;
+  animRing = false;
 }
 function renderTop() {
   const [y, mm] = month.split('-').map(Number);
+  const t = todayIso();
   const T = {
-    dnes: [fridays.includes(todayIso()) ? 'Piatok ' + longDate(todayIso()) : new Date().toLocaleDateString('sk-SK', { weekday: 'long', day: 'numeric', month: 'long' }), 'Dnes'],
+    dnes: [fridays.includes(t) ? `Piatok · ${longDate(t)}` : new Date().toLocaleDateString('sk-SK', { weekday: 'long', day: 'numeric', month: 'long' }), 'Dnes'],
     mesiac: [`${esc(data.ucitel)} · ${y}`, MONTHS[mm - 1]],
-    rok: [`${esc(data.ucitel)}`, `Rok ${esc(data.skolskyRok)}`],
+    rok: [`${esc(data.ucitel)} · školský rok`, esc(data.skolskyRok.replace(/(\d{4})\/\d{2}(\d{2})/, '$1/$2'))],
   }[tab];
-  $('#eyebrow').innerHTML = T[0]; $('#title').textContent = T[1];
+  $('#eyebrow').innerHTML = T[0]; $('#title').innerHTML = T[1];
   const ms = monthsOfYear(), i = ms.indexOf(month);
   let a = '';
   if (tab === 'mesiac') a += `<button class="ib" data-act="prev" aria-label="Predchádzajúci mesiac" ${i <= 0 ? 'disabled' : ''}>${I.left}</button><button class="ib" data-act="next" aria-label="Nasledujúci mesiac" ${i >= ms.length - 1 ? 'disabled' : ''}>${I.right}</button>`;
-  a += `<button class="ib" data-act="settings" aria-label="Nastavenia">${I.gear}</button>`;
+  a += `<button class="ib${tab === 'mesiac' ? ' hide-s' : ''}" data-act="settings" aria-label="Nastavenia">${I.gear}</button>`;
   $('#topActions').innerHTML = a;
 }
 function renderTabbar() {
-  const tabs = BOSS ? [['mesiac', 'Mesiac', I.month], ['rok', 'Rok', I.year]] : [['dnes', 'Dnes', I.today], ['mesiac', 'Mesiac', I.month], ['rok', 'Rok', I.year]];
-  $('#tabbar').innerHTML = tabs.map(([k, l, ic]) => `<button class="${tab === k ? 'on' : ''}" data-act="tab" data-t="${k}">${ic}${l}</button>`).join('');
-}
-
-function ringSvg(val, max, color) {
-  const r = 52, C = 2 * Math.PI * r, p = max ? Math.min(val / max, 1) : 0;
-  return `<svg viewBox="0 0 120 120"><circle class="bg" r="${r}" cx="60" cy="60"/><circle class="fg" r="${r}" cx="60" cy="60" stroke="${color}" stroke-dasharray="${C}" style="stroke-dashoffset:${C}" data-off="${C * (1 - p)}"/></svg>`;
+  const tabs = BOSS ? [['mesiac', 'Mesiac', I.tMonth], ['rok', 'Rok', I.tYear]] : [['dnes', 'Dnes', I.tToday], ['mesiac', 'Mesiac', I.tMonth], ['rok', 'Rok', I.tYear]];
+  $('#tabbar').innerHTML = tabs.map(([k, l, ic]) => `<button class="${tab === k ? 'on' : ''}" data-act="tab" data-t="${k}" ${tab === k ? 'aria-current="page"' : ''}>${ic}${l}</button>`).join('');
 }
 
 /* ---------- DNES ---------- */
 function viewDnes() {
-  const t = todayIso(), isFri = fridays.includes(t), now = nowHM();
+  const t = todayIso(), isFri = fridays.includes(t), now = nowHM(), n = data.rozvrh.length;
   const e = data.zaznamy[t], x = isFri ? info(t) : null;
-  const n = data.rozvrh.length;
-  let hero;
+  let arcs, center, pill, title, sub, actions = '', hint = '', partial = null;
+
   if (isFri && x.st === 'volno') {
-    hero = heroCard(0, n, 'var(--off)', `<span class="pill" style="--c:var(--off)"><i></i>Voľno</span><h2>${esc(x.label)}</h2><p>Dnes sa neučí, nič nezapisuješ.</p>`, '');
+    arcs = arcsFor(x); center = `<b class="d">–</b><small>dnes sa neučí</small>`;
+    pill = `<span class="pill" style="--c:var(--hol)"><i></i>Voľno</span>`; title = esc(x.label); sub = 'Nič nezapisuješ, pekný deň.';
   } else if (isFri && (x.st === 'oducene' || x.st === 'ciastocne')) {
-    hero = heroCard(x.lessons.length, n, 'var(--ok)', `<span class="pill" style="--c:var(--ok)"><i></i>${ST[x.st].label}</span><h2>${x.hours} ${plural(x.hours, 'hodina', 'hodiny', 'hodín')}</h2><p>${times(e) ? `${times(e)}${dur(e.prichod, e.odchod) ? ' · ' + dur(e.prichod, e.odchod) : ''}` : 'Pekný víkend 👋'}</p>`,
-      `<button class="btn" data-act="open" data-d="${t}" style="grid-column:1/-1">Upraviť záznam</button>`, `${x.lessons.length}<small>z ${n} hodín</small>`);
-  } else if (isFri && x.st !== 'nezadane' && x.st !== 'vskole') {
-    hero = heroCard(0, n, ST[x.st].c, `<span class="pill" style="--c:${ST[x.st].c}"><i></i>${ST[x.st].label}</span><h2>Dnes ${ST[x.st].short.toLowerCase()}</h2><p>${esc(x.e?.pozn || 'Zapísané.')}</p>`, `<button class="btn" data-act="open" data-d="${t}" style="grid-column:1/-1">Upraviť záznam</button>`);
+    arcs = arcsFor(x); center = `<b class="d num">${x.hours}<span>${x.extra ? '' : '/' + n}</span></b><small>${x.extra ? `vrátane ${x.extra} navyše` : 'hodín odučených'}</small>`;
+    pill = `<span class="pill"><i></i>${ST[x.st].label}</span>`;
+    title = times(e) ? `${times(e)}` : 'Piatok je zapísaný';
+    sub = dur(e?.prichod, e?.odchod) ? `v škole ${dur(e.prichod, e.odchod)}` : 'Pekný víkend';
+    actions = `<button class="btn" data-act="open" data-d="${t}" style="width:100%">Upraviť záznam</button>`;
   } else if (isFri && x.st === 'vskole') {
+    arcs = arcsFor(x);
+    const cur = data.rozvrh.findIndex(l => l.od <= now && now < l.do);
     const done = data.rozvrh.filter(l => l.do <= now).length;
-    hero = heroCard(done, n, 'var(--brand)', `<span class="pill live"><i></i>V škole</span><h2>od ${esc(e.prichod)}</h2><p>${dur(e.prichod, now) || 'práve si prišiel'}</p>`,
-      `<button class="btn pri" data-act="leave" data-d="${t}">${I.out} Odchod ${now}</button><button class="btn" data-act="open" data-d="${t}">Upraviť</button>`, `${done}<small>z ${n} hodín</small>`);
+    if (cur >= 0) { const l = data.rozvrh[cur]; partial = { i: cur, f: (mins(now) - mins(l.od)) / (mins(l.do) - mins(l.od)) }; }
+    const L = cur >= 0 ? data.rozvrh[cur] : null;
+    center = `<b class="d num">${done}<span>/${n}</span></b><small>hodín za tebou</small>`;
+    pill = `<span class="pill live"><i></i>V škole od ${esc(e.prichod)}</span>`;
+    title = L ? `${L.c}. hodina · ${esc(L.predmet)}` : now < data.rozvrh[0].od ? 'Vyučovanie ešte nezačalo' : now >= lastEnd() ? 'Vyučovanie skončilo' : 'Prestávka';
+    sub = L ? `${esc(L.trieda)} · ešte ${mins(L.do) - mins(now)} min` : dur(e.prichod, now) ? `v škole ${dur(e.prichod, now)}` : '';
+    actions = `<button class="btn big ink hold" data-hold="leave" data-d="${t}">${I.out} Odchod ${now}</button>`;
+    hint = `<div class="hint">Podrž – zapíše odchod a piatok označí ako odučený</div>`;
+    actions += `<div class="row2"><button class="btn" data-act="open" data-d="${t}">Iné – dovolenka, PN…</button><button class="btn" data-act="open" data-d="${t}">Upraviť časy</button></div>`;
+  } else if (isFri && x.st !== 'nezadane') {
+    arcs = arcsFor(x); center = `<b class="d">–</b><small>${ST[x.st].short}</small>`;
+    pill = `<span class="pill" style="--c:${ST[x.st].c}"><i></i>${ST[x.st].label}</span>`; title = 'Dnes zapísané'; sub = esc(x.e?.pozn || '');
+    actions = `<button class="btn" data-act="open" data-d="${t}" style="width:100%">Upraviť záznam</button>`;
   } else if (isFri) {
+    arcs = arcsFor({ st: 'buduce' });
     const over = now >= lastEnd();
-    hero = over
-      ? heroCard(0, n, 'var(--todo)', `<span class="pill" style="--c:var(--todo)"><i></i>Nezapísané</span><h2>Vyučovanie skončilo</h2><p>Všetkých ${n} hodín odučených?</p>`,
-        `<button class="btn pri" data-act="quick" data-d="${t}">${I.ok} Odučené</button><button class="btn" data-act="open" data-d="${t}">Iné</button>`)
-      : heroCard(0, n, 'var(--brand)', `<span class="pill"><i></i>Dnes učíš</span><h2>${data.rozvrh[0].od} – ${lastEnd()}</h2><p>${n} vyučovacích hodín · učebňa ${esc(data.ucebna || '')}</p>`,
-        `<button class="btn pri" data-act="arrive" data-d="${t}">${I.door} Príchod ${now}</button><button class="btn" data-act="open" data-d="${t}">Iné</button>`);
+    if (over) {
+      center = `<b class="d num">${n}</b><small>hodín v rozvrhu</small>`;
+      pill = `<span class="pill" style="--c:var(--vac)"><i></i>Nezapísané</span>`; title = 'Vyučovanie skončilo'; sub = `Všetkých ${n} hodín odučených?`;
+      actions = `<button class="btn big ink hold" data-hold="quick" data-d="${t}">${I.ok} Odučené</button>`;
+      hint = `<div class="hint">Podrž – zapíše všetkých ${n} hodín</div>`;
+    } else {
+      center = `<b class="d num">${n}</b><small>hodín dnes</small>`;
+      pill = `<span class="pill"><i></i>Dnes učíš</span>`; title = `${data.rozvrh[0].od} – ${lastEnd()}`; sub = `učebňa ${esc(data.ucebna || '')}`;
+      actions = `<button class="btn big ink" data-act="arrive" data-d="${t}">${I.door} Príchod ${now}</button>`;
+    }
+    actions += `<div class="row2"><button class="btn" data-act="open" data-d="${t}">Iné – dovolenka, PN…</button></div>`;
   } else {
     const nx = fridays.find(f => f > t);
-    const days = nx ? Math.round((parse(nx) - parse(t)) / 864e5) : 0;
-    const nxi = nx ? info(nx) : null;
-    const ms = stats(fridaysOf(t.slice(0, 7)));
-    hero = heroCard(ms.taught, ms.planned, 'var(--ok)', nx
-      ? `<span class="pill" style="--c:${nxi.st === 'volno' ? 'var(--off)' : 'var(--brand)'}"><i></i>${days === 1 ? 'Zajtra' : `O ${days} ${plural(days, 'deň', 'dni', 'dní')}`}</span><h2>Piatok ${longDate(nx)}</h2><p>${nxi.st === 'volno' ? esc(nxi.label) : nxi.e?.stav ? ST[nxi.st].label : `${data.rozvrh[0].od} – ${lastEnd()} · ${n} hodín`}</p>`
-      : `<h2>Školský rok skončil</h2><p>Pekné prázdniny ☀️</p>`, nx && nxi.st === 'buduce' ? `<button class="btn" data-act="open" data-d="${nx}" style="grid-column:1/-1">Zapísať vopred (dovolenka, PN…)</button>` : '', `${ms.taught}<small>z ${ms.planned} v mes.</small>`);
+    if (nx) {
+      const days = Math.round((parse(nx) - parse(t)) / 864e5), xi = info(nx);
+      arcs = arcsFor(xi); center = `<b class="d num">${days}</b><small>${plural(days, 'deň', 'dni', 'dní')} do piatku</small>`;
+      pill = `<span class="pill" style="--c:${xi.st === 'volno' ? 'var(--hol)' : 'var(--ok)'}"><i></i>${days === 1 ? 'Zajtra' : 'Najbližší piatok'}</span>`;
+      title = `Piatok ${longDate(nx)}`; sub = xi.st === 'volno' ? esc(xi.label) : xi.e?.stav ? ST[xi.st].label : `${data.rozvrh[0].od} – ${lastEnd()} · ${n} hodín`;
+      if (xi.st === 'buduce') actions = `<button class="btn" data-act="open" data-d="${nx}" style="width:100%">Zapísať vopred – dovolenka, PN…</button>`;
+    } else { arcs = arcsFor({ st: 'buduce' }); center = `<b class="d">☀</b><small>prázdniny</small>`; pill = ''; title = 'Školský rok skončil'; sub = 'Pekné leto'; }
   }
+
+  const hero = `<div class="card hero">
+    <div class="bigring">${ring(arcs, { size: '100%', big: true, partial, anim: animRing, label: 'Piatkový kruh' })}<div class="c">${center}</div></div>
+    ${pill}<div><div class="h-title">${title}</div>${sub ? `<div class="h-sub">${sub}</div>` : ''}</div>
+    ${actions}${hint}</div>`;
 
   const td = todos();
   const todoCard = td.length ? `
-    <div class="sec"><span>Doplniť · ${td.length}</span>${td.length > 1 ? `<button data-act="bulk">${bulkArmed ? `Naozaj? Ťukni znova` : `Všetky odučené`}</button>` : ''}</div>
-    <div class="card flush">${td.slice(0, 6).map(ds => { const d = parse(ds); return `
-      <div class="li"><div class="dt"><b>${d.getDate()}</b><span>${MSHORT[d.getMonth()]}</span></div>
-        <div class="m"><div class="t">Piatok ${longDate(ds)}</div><div class="s">Nezapísané</div></div>
-        <div class="r"><button class="btn sm" data-act="open" data-d="${ds}">Iné</button><button class="btn sm pri" data-act="quick" data-d="${ds}">${I.ok}</button></div></div>`; }).join('')}
-      ${td.length > 6 ? `<button class="li" data-act="goto" data-d="${td[6]}"><div class="dt"></div><div class="m"><div class="t" style="color:var(--brand)">Ďalších ${td.length - 6}…</div></div><div class="r">${I.chev}</div></button>` : ''}
+    <div class="sec"><span>Doplniť · ${td.length}</span>${td.length > 1 ? `<button data-act="bulk">${bulkArmed ? 'Naozaj? Ťukni znova' : 'Všetky odučené'}</button>` : ''}</div>
+    <div class="card flush">${td.slice(0, 6).map(ds => `
+      <div class="li">${miniRing(ds)}<div class="m"><div class="t">Piatok ${longDate(ds)}</div><div class="s">Nezapísané</div></div>
+        <button class="btn sm" data-act="open" data-d="${ds}">Iné</button><button class="btn sm ink" data-act="quick" data-d="${ds}" aria-label="Odučené ${dm(ds)}">${I.ok}</button></div>`).join('')}
+      ${td.length > 6 ? `<button class="li" data-act="goto" data-d="${td[6]}"><div class="m"><div class="t" style="color:var(--ok-text)">Ďalších ${td.length - 6}…</div></div>${I.chev}</button>` : ''}
     </div>` : '';
 
   const showDay = isFri ? t : fridays.find(f => f > t);
   let sched = '';
   if (showDay && info(showDay).st !== 'volno') {
     const xi = info(showDay), live = showDay === t;
-    sched = `<div class="sec"><span>${live ? 'Dnešný rozvrh' : 'Rozvrh · piatok ' + dm(showDay)}</span></div><div class="card flush">${data.rozvrh.map(l => {
-      const taught = xi.lessons.includes(l.c);
-      const cls = live && l.od <= now && now < l.do ? 'now' : (taught || (live && xi.st === 'vskole' && l.do <= now)) ? 'done' : '';
-      const left = cls === 'now' ? ` · ešte ${mins(l.do) - mins(now)} min` : '';
-      return `<div class="les ${cls}"><div class="n num">${cls === 'done' ? I.ok.replace('stroke-width="2.8"', 'stroke-width="3" width="14" height="14"') : l.c}</div><div class="p">${esc(l.predmet)}<small>${esc(l.trieda)}</small></div><div class="tm num">${l.od}–${l.do}${left}</div></div>`;
+    sched = `<div class="sec"><span>${live ? 'Dnešný rozvrh' : 'Rozvrh · ' + dm(showDay)}</span><span class="num" style="letter-spacing:0;text-transform:none;font-weight:500">${data.rozvrh[0].od} – ${lastEnd()}</span></div><div class="card flush">${data.rozvrh.map(l => {
+      const isNow = live && xi.st === 'vskole' && l.od <= now && now < l.do;
+      const done = xi.lessons.includes(l.c) || (live && xi.st === 'vskole' && l.do <= now);
+      const later = live && xi.st === 'vskole' && !done && !isNow;
+      const f = isNow ? Math.round((mins(now) - mins(l.od)) / (mins(l.do) - mins(l.od)) * 100) : 0;
+      return `<div class="les${isNow ? ' now' : done ? ' done' : later ? ' later' : ''}"><div class="n num">${done ? I.ok : l.c}</div><div class="p">${esc(l.predmet)}<small>${esc(l.trieda)}</small></div><div class="tm">${l.od}–${l.do}${isNow ? `<br>ešte ${mins(l.do) - mins(now)} min` : ''}</div>${isNow ? `<div class="prog" style="width:${f}%"></div>` : ''}</div>`;
     }).join('')}</div>`;
   }
 
-  const ms = stats(fridaysOf(month));
-  const [, mm] = month.split('-').map(Number);
-  const mini = `<div class="sec"><span>Tento mesiac</span><button data-act="tab" data-t="mesiac">Detail</button></div>
-    <button class="card" data-act="tab" data-t="mesiac" style="display:block;width:100%;text-align:left">
-      <div class="big2"><div><div class="k">Piatky · ${MONTHS[mm - 1]}</div><div class="v num">${ms.taught}<small>/ ${ms.planned}</small></div></div><div><div class="k">Vyučovacie hodiny</div><div class="v num">${ms.hours}<small>/ ${ms.plannedHours}</small></div></div></div>
-      ${segbar(fridaysOf(month))}
-    </button>`;
+  const cm = todayIso().slice(0, 7), list = fridaysOf(fridays.some(f => f.startsWith(cm)) ? cm : month), ms = stats(list);
+  const mm = +list[0]?.slice(5, 7) || 1;
+  const mini = list.length ? `<div class="sec"><span>${MONTHS[mm - 1]}</span><button data-act="tab" data-t="mesiac">Detail mesiaca</button></div>
+    <button class="card" data-act="tab" data-t="mesiac" style="display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px">
+      <div style="display:flex;gap:10px">${list.map(ds => `<div style="display:flex;flex-direction:column;align-items:center;gap:4px">${miniRing(ds, 40)}<span style="font-size:12px;font-weight:600;color:var(--muted)" class="num">${parse(ds).getDate()}.</span></div>`).join('')}</div>
+      <div style="flex:1;text-align:right"><div class="d num" style="font-size:30px;font-weight:800;line-height:1">${ms.hours}<span style="font-size:16px;color:var(--faint)"> h</span></div><div style="font-size:13px;color:var(--muted)">${ms.taught} z ${ms.planned} piatkov</div></div>
+    </button>` : '';
 
-  return `${hero}<div class="cols"><div>${todoCard}${sched}</div><div>${mini}</div></div>`;
-}
-function heroCard(val, max, color, infoHtml, actions, center) {
-  return `<div class="card"><div class="hero"><div class="ring">${ringSvg(val, max, color)}<div class="c"><div><b class="num">${center ? center.split('<small>')[0] : val}</b><small>${center ? center.split('<small>')[1].replace('</small>', '') : `z ${max}`}</small></div></div></div><div class="info">${infoHtml}</div></div>${actions ? `<div class="hero-actions">${actions}</div>` : ''}</div>`;
-}
-function segbar(list) {
-  return `<div class="segbar">${list.map((ds, i) => { const st = info(ds).st; return `<i class="${st === 'nezadane' ? 'todo' : st === 'buduce' ? 'future' : ''}" style="--c:${ST[st].c};animation-delay:${i * 70}ms" title="${dm(ds)} ${ST[st].label}"></i>`; }).join('')}</div>
-    <div class="seglbl">${list.map(ds => `<span class="num">${parse(ds).getDate()}.</span>`).join('')}</div>`;
+  return `<div class="cols"><div>${hero}</div><div>${todoCard}${sched}${mini}</div></div>`;
 }
 
 /* ---------- MESIAC ---------- */
 function payText(s, m, plain) {
   const [y, mm] = m.split('-').map(Number), B = t => plain ? t : `<b>${t}</b>`;
   const dates = s.taughtDates.map(dm).join(', '), out = [];
-  out.push(`${plain ? `${data.ucitel} – ${MONTHS[mm - 1]} ${y}\n` : ''}V mesiaci ${MONTHS[mm - 1]} ${y} ${B(`${s.taught} ${plural(s.taught, 'odučený piatok', 'odučené piatky', 'odučených piatkov')}`)} z ${s.planned}${dates ? ` (${dates})` : ''}, spolu ${B(`${s.hours} ${plural(s.hours, 'vyučovacia hodina', 'vyučovacie hodiny', 'vyučovacích hodín')}`)}${s.extra ? ` (z toho ${s.extra} navyše)` : ''}.`);
+  out.push(`${plain ? `${data.ucitel} – ${MONTHS[mm - 1]} ${y}\n` : ''}V ${MLOC[mm - 1]} ${y} ${B(`${s.taught} ${plural(s.taught, 'odučený piatok', 'odučené piatky', 'odučených piatkov')}`)} z ${s.planned}${dates ? ` (${dates})` : ''}, spolu ${B(`${s.hours} ${plural(s.hours, 'vyučovacia hodina', 'vyučovacie hodiny', 'vyučovacích hodín')}`)}${s.extra ? ` (z toho ${s.extra} navyše)` : ''}.`);
   const o = [];
   if (s.dovolenka) o.push(`dovolenka ${s.dovolenka}×`);
   if (s.pn) o.push(`PN/OČR ${s.pn}×`);
   if (s.odpadlo) o.push(`odpadlo zo strany školy ${s.odpadlo}×`);
   if (s.volno) o.push(`sviatok/prázdniny ${s.volno}×`);
-  if (o.length) out.push(`Ostatné piatky: ${o.join(', ')}.`);
+  if (o.length) out.push(`Ostatné: ${o.join(', ')}.`);
   if (s.nezadane) out.push(`Pozor: ${s.nezadane} ${plural(s.nezadane, 'piatok ešte nie je zapísaný', 'piatky ešte nie sú zapísané', 'piatkov ešte nie je zapísaných')}.`);
   if (plain) { const sub = Object.entries(s.subj).map(([k, v]) => `${k}: ${v} h`).join(', '); if (sub) out.push(`Podľa predmetu: ${sub}${s.extra ? `, navyše: ${s.extra} h` : ''}.`); }
   return out.join(plain ? '\n' : ' ');
 }
 function viewMesiac() {
-  const list = fridaysOf(month), s = stats(list), lock = data.uzavrete[month];
-  let note;
-  if (lock) note = `<div class="note" style="--c:var(--vac)">${I.lock}<span>Uzavreté ${dm(lock)}${parse(lock).getFullYear()} – údaje sú finálne</span>${!BOSS ? '<button data-act="unlock">Otvoriť</button>' : ''}</div>`;
-  else if (s.nezadane) note = `<div class="note" style="--c:var(--todo)">${I.warn}<span>${s.nezadane} ${plural(s.nezadane, 'piatok ešte nie je zapísaný', 'piatky ešte nie sú zapísané', 'piatkov ešte nie je zapísaných')}</span></div>`;
-  else if (s.buduce || s.vskole) note = `<div class="note" style="--c:var(--muted)">${I.today}<span>Mesiac prebieha</span></div>`;
-  else note = `<div class="note" style="--c:var(--ok)">${I.ok}<span>Mesiac je kompletný</span>${!BOSS ? '<button data-act="lock">Uzavrieť</button>' : ''}</div>`;
+  const list = fridaysOf(month), s = stats(list), lock = data.uzavrete[month], t = todayIso();
+  const [, mm] = month.split('-').map(Number);
+  const complete = !s.nezadane && !s.buduce && !s.vskole && list.length;
 
-  const chips = [['dovolenka', 'Dovolenka'], ['pn', 'PN / OČR'], ['odpadlo', 'Odpadlo'], ['volno', 'Sviatky']].filter(([k]) => s[k]).map(([k, l]) => `<span class="chip"><span class="dot" style="--c:${ST[k].c}"></span>${l} <b>${s[k]}</b></span>`).join('');
+  let note = '';
+  if (lock) note = `<div class="note" style="--c:var(--vac)">${I.lock}<span>Uzavreté ${dm(lock)} – údaje sú finálne</span>${!BOSS ? '<button data-act="unlock">Otvoriť</button>' : ''}</div>`;
+  else if (s.nezadane) note = `<div class="note" style="--c:var(--sick)">${I.warn}<span>${s.nezadane} ${plural(s.nezadane, 'piatok ešte nie je zapísaný', 'piatky ešte nie sú zapísané', 'piatkov ešte nie je zapísaných')}</span></div>`;
+  else if (!complete) note = `<div class="note" style="--c:var(--muted)">${I.clock}<span>Mesiac prebieha</span></div>`;
+  else if (BOSS) note = `<div class="note" style="--c:var(--ok-text)">${I.ok}<span>Mesiac je kompletne zapísaný</span></div>`;
+
+  const chipDefs = [['oducene', s.taught, 'Odučené'], ['dovolenka', s.dovolenka, 'Dovolenka'], ['pn', s.pn, 'PN / OČR'], ['odpadlo', s.odpadlo, 'Odpadlo'], ['volno', s.volno, 'Sviatok']];
+  const chips = chipDefs.filter(c => c[1]).map(([k, v, l]) => `<span class="chip"><span class="dot ${ST[k].dot || ''}" style="--c:${ST[k].c}"></span>${l} ${v}</span>`).join('');
+
   const summary = `<div class="card" id="swipe">
-    <div class="big2"><div><div class="k">Odučené piatky</div><div class="v num">${s.taught}<small>/ ${s.planned}</small></div></div><div><div class="k">Vyučovacie hodiny</div><div class="v num">${s.hours}<small>/ ${s.plannedHours}</small></div></div></div>
-    ${list.length ? segbar(list) : ''}
+    <div class="big"><div class="v num">${s.hours}</div><div class="l"><b>${plural(s.hours, 'vyučovacia', 'vyučovacie', 'vyučovacích')}<br>${plural(s.hours, 'hodina', 'hodiny', 'hodín')}</b><small>z ${s.plannedHours} plánovaných${s.extra ? ` · ${s.extra} navyše` : ''}</small></div></div>
+    ${list.length ? `<div class="mrings" style="grid-template-columns:repeat(${Math.max(list.length, 4)},minmax(0,1fr))">${list.map(ds => `<button data-act="open" data-d="${ds}" aria-label="Piatok ${longDate(ds)}">${miniRing(ds, 58)}<span class="${ds === t ? 'today' : ''}">${parse(ds).getDate()}.</span></button>`).join('')}</div>` : ''}
     ${chips ? `<div class="chips">${chips}</div>` : ''}${note}</div>`;
 
-  const subj = Object.entries(s.subj).map(([k, v]) => `<span class="chip">${esc(k)} <b>${v} h</b></span>`).join('') + (s.extra ? `<span class="chip">Navyše <b>${s.extra} h</b></span>` : '');
-  const pay = `<div class="sec"><span>Podklad pre výplatu</span></div><div class="card">
-    <p class="paytxt">${payText(s, month, false)}</p>${subj ? `<div class="chips" style="margin:0 0 14px">${subj}</div>` : ''}
-    <div class="acts"><button class="btn" data-act="copy">${I.copy} Kopírovať</button><button class="btn" data-act="print">${I.print} PDF</button><button class="btn" data-act="csv">${I.down} CSV</button></div></div>`;
+  const milestone = complete && !lock && !BOSS ? `<div class="milestone">
+      <div style="display:flex;align-items:center;gap:12px"><div class="ic">${I.ok}</div><div><b>${MONTHS[mm - 1][0].toUpperCase() + MONTHS[mm - 1].slice(1)} je kompletný</b><small>${list.length === 1 ? 'Piatok je zapísaný' : `Všetky ${list.length} piatky sú zapísané`}</small></div></div>
+      <button class="btn" data-act="lockShare">Uzavrieť a poslať zástupcovi</button></div>` : '';
 
-  const t = todayIso();
+  const maxS = Math.max(1, ...Object.values(s.subj));
+  const bars = Object.entries(s.subj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div><span>${esc(k)}</span><i><em style="width:${v / maxS * 100}%"></em></i><b>${v} h</b></div>`).join('') + (s.extra ? `<div><span>Navyše / suplovanie</span><i><em style="width:${s.extra / maxS * 100}%;background:var(--extra)"></em></i><b>${s.extra} h</b></div>` : '');
+  const pay = `<div class="sec"><span>Podklad pre výplatu</span></div><div class="card">
+    <p class="paytxt">${payText(s, month, false)}</p>${bars ? `<div class="bars">${bars}</div>` : ''}
+    <div class="acts"><button class="btn${BOSS ? ' ink' : ''}" data-act="copy">Kopírovať</button><button class="btn" data-act="print">PDF</button><button class="btn" data-act="csv">CSV</button></div></div>`;
+
   const rows = list.map(ds => {
-    const x = info(ds), st = ST[x.st], d = parse(ds);
+    const x = info(ds), st = ST[x.st];
     let sub = '';
-    if (x.st === 'oducene' || x.st === 'ciastocne') sub = [times(x.e), x.st === 'ciastocne' ? `hodiny ${x.lessons.join(', ')}` : '', x.extra ? `+${x.extra} navyše` : ''].filter(Boolean).join(' · ') || `${data.rozvrh.length} vyučovacích hodín`;
+    if (x.st === 'oducene' || x.st === 'ciastocne') sub = [x.st === 'ciastocne' ? `hodiny ${x.lessons.join(', ')}` : `všetkých ${data.rozvrh.length} hodín`, times(x.e), x.extra ? `+${x.extra} navyše` : ''].filter(Boolean).join(' · ');
     else if (x.st === 'volno') sub = x.label;
-    else if (x.st === 'vskole') sub = `od ${x.e.prichod}`;
+    else if (x.st === 'vskole') sub = `v škole od ${x.e.prichod}`;
     else if (x.st === 'nezadane') sub = BOSS ? 'Ešte nezapísané' : 'Ťukni a zapíš';
     else if (x.st === 'buduce') sub = `${data.rozvrh[0].od} – ${lastEnd()}`;
-    if (x.e?.pozn) sub = x.e.pozn + (sub ? ' · ' + sub : '');
-    return `<button class="li${x.st === 'buduce' ? ' future' : ''}" data-act="open" data-d="${ds}">
-      <div class="dt"><b class="num">${d.getDate()}</b><span>${MSHORT[d.getMonth()]}</span></div>
-      <div class="m"><div class="t"><span class="dot${x.st === 'nezadane' ? ' ring2' : ''}" style="--c:${st.c}"></span>${st.label}${ds === t ? '<span class="tag now">dnes</span>' : ''}</div><div class="s">${esc(sub)}</div></div>
-      <div class="r">${x.hours ? `<span class="h num">${x.hours} h</span>` : ''}${I.chev}</div></button>`;
+    if (x.e?.pozn) sub = x.e.pozn.replace(/\s*\n\s*/g, ' · ') + (sub ? ' · ' + sub : '');
+    return `<button class="li${x.st === 'buduce' ? ' future' : ''}" data-act="open" data-d="${ds}">${miniRing(ds)}
+      <div class="m"><div class="t">${st.label}${ds === t ? '<span class="tag">dnes</span>' : ''}</div><div class="s">${parse(ds).getDate()}. ${MGEN[parse(ds).getMonth()]} · ${esc(sub)}</div></div>
+      <div class="h">${x.hours ? x.hours + ' h' : '–'}</div></button>`;
   }).join('');
   const listCard = `<div class="sec"><span>Piatky</span></div><div class="card flush">${rows || '<div class="empty">V tomto mesiaci sa neučí.</div>'}</div>`;
 
-  return `<div class="cols"><div>${summary}${pay}</div><div>${listCard}</div></div>`;
+  return `<div class="cols"><div>${summary}${milestone}</div><div>${pay}${listCard}</div></div>`;
 }
 
 /* ---------- ROK ---------- */
 function viewRok() {
   const ms = monthsOfYear(), t = todayIso(), Y = stats(fridays);
-  const heat = ms.map((m, ci) => {
-    const [, mm] = m.split('-').map(Number);
-    return `<div class="hc${m === t.slice(0, 7) ? ' cur' : ''}"><button data-act="month" data-m="${m}">${MSHORT[mm - 1]}</button>${fridaysOf(m).map((ds, ri) => {
-      const st = info(ds).st;
-      return `<span class="cell ${st === 'nezadane' ? 'todo' : st === 'buduce' ? 'future' : ''}${ds === t ? ' today' : ''}" style="--c:${ST[st].c};animation-delay:${(ci * 5 + ri) * 18}ms" title="${dm(ds)} ${ST[st].label}"></span>`;
-    }).join('')}</div>`;
-  }).join('');
+  const pct = Y.plannedHours ? Y.hours / Y.plannedHours * 100 : 0;
+  const hero = `<div class="card">
+    <div class="big"><div class="v num" style="font-size:96px">${Y.hours}</div><div class="l"><b>hodín<br>odučených</b><small>z ${Y.plannedHours} v tomto roku</small></div></div>
+    <div class="pbar"><i style="width:${pct.toFixed(1)}%"></i></div>
+    <div class="stats3"><div><b class="num">${Y.taught}<small> / ${Y.planned}</small></b><span>piatkov</span></div><div><b class="num">${Y.dovolenka}</b><span>dovolenka</span></div><div><b class="num">${Y.pn}</b><span>PN / OČR</span></div></div></div>`;
   const rows = ms.map(m => {
-    const s = stats(fridaysOf(m)), [y, mm] = m.split('-').map(Number), lock = data.uzavrete[m];
-    const pct = s.plannedHours ? Math.round(s.hours / s.plannedHours * 100) : 0;
-    const st = lock ? `<span class="tag" style="color:var(--vac)">uzavretý</span>` : s.nezadane ? `<span class="tag" style="color:var(--todo)">${s.nezadane} chýba</span>` : m > t.slice(0, 7) ? '' : (s.buduce || s.vskole) ? '<span class="tag">prebieha</span>' : `<span class="tag" style="color:var(--ok)">hotovo</span>`;
-    return `<button class="li" data-act="month" data-m="${m}" style="grid-template-columns:1fr auto auto">
-      <div class="m"><div class="t" style="text-transform:capitalize">${MONTHS[mm - 1]} <span style="color:var(--muted);font-weight:500">${y}</span></div><div class="s num">${s.taught}/${s.planned} piatkov · ${s.hours} h</div></div>
-      <div class="r" style="gap:10px"><span class="prog"><i style="width:${pct}%"></i></span>${st}</div><div class="r">${I.chev}</div></button>`;
+    const s = stats(fridaysOf(m)), [, mm] = m.split('-').map(Number), lock = data.uzavrete[m];
+    return `<button class="yrow${m === t.slice(0, 7) ? ' cur' : ''}" data-act="month" data-m="${m}"><span class="mn">${MONTHS[mm - 1]}</span><span class="rs">${fridaysOf(m).map(ds => miniRing(ds, 32)).join('')}</span><span class="hh">${lock ? I.lock.replace('<svg', '<svg width="14" height="14" style="vertical-align:-2px;color:var(--vac)"') : s.hours ? s.hours + ' h' : ''}</span></button>`;
   }).join('');
-  const legend = ['oducene', 'ciastocne', 'dovolenka', 'pn', 'odpadlo', 'volno', 'nezadane'].map(k => `<span><span class="dot${k === 'nezadane' ? ' ring2' : ''}" style="--c:${ST[k].c}"></span>${ST[k].short}</span>`).join('');
-  return `<div class="card"><div class="yr">
-      <div><div class="v num">${Y.taught}</div><div class="k">odučených piatkov</div></div>
-      <div><div class="v num">${Y.hours}</div><div class="k">vyučovacích hodín</div></div>
-      <div><div class="v num">${Y.dovolenka + Y.pn}</div><div class="k">dovolenka + PN</div></div></div></div>
-    <div class="cols"><div><div class="sec"><span>Všetky piatky</span></div><div class="card"><div class="heat">${heat}</div><div class="legend">${legend}</div></div></div>
-    <div><div class="sec"><span>Mesiace</span><button data-act="csvYear">CSV za rok</button></div><div class="card flush">${rows}</div></div></div>`;
+  const legend = [['oducene', 'Odučené'], ['dovolenka', 'Dovolenka'], ['pn', 'PN / OČR'], ['odpadlo', 'Odpadlo'], ['volno', 'Sviatok'], ['nezadane', 'Nezapísané']].map(([k, l]) => `<span><span class="dot ${ST[k].dot || ''}" style="--c:${ST[k].c}"></span>${l}</span>`).join('') + `<span><span class="dot" style="--c:var(--track)"></span>Ešte len príde</span>`;
+  return `<div class="cols"><div>${hero}<div class="legend">${legend}</div></div>
+    <div><div class="sec"><span>Všetky piatky</span><button data-act="csvYear">CSV za rok</button></div><div class="card flush" style="padding:6px 0">${rows}</div></div></div>`;
 }
 
 /* ---------- sheets ---------- */
 function openSheet(html) { $('#sheet').innerHTML = '<div class="grab"></div>' + html; $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); $('#sheet').scrollTop = 0; }
 function closeSheet() { $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); draft = null; }
-const sheetHead = (t, sub) => `<div class="sh-h"><h3>${t}${sub ? `<small>${sub}</small>` : ''}</h3><button class="ib" data-act="close" aria-label="Zavrieť">${I.x}</button></div>`;
+const sheetHead = (t, sub, slot) => `<div class="sh-h">${slot ? '<div class="hr"></div>' : ''}<h3>${t}${sub ? `<small>${sub}</small>` : ''}</h3><button class="ib" data-act="close" aria-label="Zavrieť">${I.x}</button></div>`;
 
 function openDay(ds) {
   const x = info(ds);
-  const head = sheetHead(`Piatok ${longDate(ds)}`, `${ST[x.st].label}${x.label ? ' · ' + esc(x.label) : ''}`);
+  const head = sheetHead(`Piatok ${longDate(ds)}`, `${ST[x.st].label}${x.label ? ' · ' + esc(x.label) : ''}`, !BOSS);
   if (BOSS) {
-    const tm = times(x.e) ? `<div class="grp"><div class="times"><label><span>Príchod</span><b style="font-size:24px">${esc(x.e.prichod || '–')}</b></label><label><span>Odchod</span><b style="font-size:24px">${esc(x.e.odchod || '–')}</b></label></div></div>` : '';
-    const les = data.rozvrh.map(l => `<div class="chk${x.lessons.includes(l.c) ? ' on' : ''}"><div class="n">${l.c}</div><div class="p">${esc(l.predmet)}<small>${esc(l.trieda)} · ${l.od}–${l.do}</small></div><div class="box">${I.ok}</div></div>`).join('');
-    openSheet(`${head}${tm}${x.e?.pozn ? `<div class="grp"><div style="padding:14px 16px">${esc(x.e.pozn)}</div></div>` : ''}<div class="grp-h"><span>Hodiny · ${x.hours} h${x.extra ? ` (+${x.extra} navyše)` : ''}</span></div><div class="grp">${les}</div>`);
+    const tm = `<div class="grp"><div class="att"><div class="rw">${ring(arcsFor(x), { size: 112, big: true })}<b class="d num">${x.hours || '–'}</b></div>
+      <div class="tg"><label><span>Príchod</span><b class="d num" style="font-size:28px">${esc(x.e?.prichod || '–')}</b></label><label><span>Odchod</span><b class="d num" style="font-size:28px">${esc(x.e?.odchod || '–')}</b></label></div></div></div>`;
+    const les = data.rozvrh.map(l => `<div class="chk${x.lessons.includes(l.c) ? ' on' : ''}"><span class="n">${l.c}</span><span class="p">${esc(l.predmet)}<small>${esc(l.trieda)} · ${l.od}–${l.do}</small></span><span class="box">${I.ok}</span></div>`).join('');
+    openSheet(`${head}${tm}${x.e?.pozn ? `<div class="fld"><span>Poznámka</span><div style="white-space:pre-line">${esc(x.e.pozn)}</div></div>` : ''}<div class="grp-h"><span>Hodiny · ${x.hours} h${x.extra ? ` (+${x.extra} navyše)` : ''}</span></div><div class="grp">${les}</div>`);
     return;
   }
   const e = data.zaznamy[ds];
@@ -625,47 +683,48 @@ function syncDraft() {
   if ($('#odchod')) draft.odchod = $('#odchod').value;
 }
 function renderEditor() {
-  const opts = [['oducene', 'Odučené'], ['dovolenka', 'Dovolenka'], ['pn', 'PN/OČR'], ['odpadlo', 'Odpadlo'], ['volno', 'Sviatok']];
+  const opts = [['oducene', 'Odučené'], ['dovolenka', 'Dovolenka'], ['pn', 'PN / OČR'], ['odpadlo', 'Odpadlo'], ['volno', 'Sviatok']];
   const isT = draft.stav === 'oducene', showT = isT || draft.stav === 'odpadlo', isToday = draft.ds === todayIso();
-  const d = dur(draft.prichod, draft.odchod), has = !!data.zaznamy[draft.ds];
-  const les = data.rozvrh.map(l => `<button class="chk${draft.hodiny.has(l.c) ? ' on' : ''}" data-act="les" data-c="${l.c}"><div class="n">${l.c}</div><div class="p">${esc(l.predmet)}<small>${esc(l.trieda)} · ${l.od}–${l.do}</small></div><div class="box">${I.ok}</div></button>`).join('');
+  const d = dur(draft.prichod, draft.odchod), has = !!data.zaznamy[draft.ds], cnt = draft.hodiny.size + draft.navyse;
+  const arcs = data.rozvrh.map(l => draft.hodiny.has(l.c) ? { c: 'var(--ok)' } : { c: 'var(--track)' });
+  const les = data.rozvrh.map(l => `<button class="chk${draft.hodiny.has(l.c) ? ' on' : ''}" data-act="les" data-c="${l.c}" aria-pressed="${draft.hodiny.has(l.c)}"><span class="n">${l.c}</span><span class="p">${esc(l.predmet)}<small>${esc(l.trieda)} · ${l.od}–${l.do}</small></span><span class="box">${I.ok}</span></button>`).join('');
+  const hr = document.querySelector('#sheet .sh-h .hr');
+  if (hr) hr.innerHTML = isT ? `${ring(arcs, { size: 58, big: true })}<b class="d num">${cnt}</b>` : '';
   $('#editor').innerHTML = `
-    <div class="seg">${opts.map(([k, l]) => `<button class="${draft.stav === k ? 'on' : ''}" style="--c:${ST[k].c}" data-act="st" data-s="${k}"><i>${I[ST[k].ic]}</i>${l}</button>`).join('')}</div>
-    ${showT ? `<div class="grp-h"><span>Dochádzka${d ? ` · ${d}` : ''}</span><button data-act="bySchedule">podľa rozvrhu</button></div>
-      <div class="grp"><div class="times">
-        <label><span>Príchod${isToday ? '<button type="button" data-act="now" data-f="prichod">teraz</button>' : ''}</span><input type="time" id="prichod" value="${esc(draft.prichod)}"></label>
-        <label><span>Odchod${isToday ? '<button type="button" data-act="now" data-f="odchod">teraz</button>' : ''}</span><input type="time" id="odchod" value="${esc(draft.odchod)}"></label>
-      </div></div>` : ''}
-    ${isT ? `<div class="grp-h"><span>Odučené hodiny · ${draft.hodiny.size}/${data.rozvrh.length}</span><button data-act="allLes">${draft.hodiny.size === data.rozvrh.length ? 'Zrušiť všetky' : 'Všetky'}</button></div>
-      <div class="grp">${les}<div class="stepper" style="border-top:.5px solid var(--line)"><span>Hodiny navyše<small>suplovanie, náhrada</small></span><button data-act="ex" data-v="-1" aria-label="Menej">−</button><output class="num">${draft.navyse}</output><button data-act="ex" data-v="1" aria-label="Viac">+</button></div></div>` : ''}
-    <div class="grp-h"><span>Poznámka</span></div>
-    <div class="grp"><textarea id="pozn" rows="2" placeholder="napr. exkurzia, výmena hodín…">${esc(draft.pozn)}</textarea></div>
-    <div class="sh-foot">${has ? `<button class="btn" data-act="clear" style="color:var(--sick)">Vymazať</button>` : `<button class="btn" data-act="close">Zrušiť</button>`}<button class="btn pri" data-act="save" ${isT && !draft.hodiny.size && !draft.navyse ? 'disabled' : ''}>Uložiť</button></div>`;
+    <div class="stg">${opts.map(([k, l]) => `<button class="${draft.stav === k ? 'on' : ''}" style="--c:${ST[k].c}" data-act="st" data-s="${k}" aria-pressed="${draft.stav === k}"><span class="dot ${ST[k].dot || ''}" style="--c:${ST[k].c}"></span>${l}</button>`).join('')}</div>
+    ${showT ? `<div class="grp"><div class="att">
+        <div class="tg">
+          <label><span>Príchod${isToday ? '<button type="button" data-act="now" data-f="prichod">teraz</button>' : ''}</span><input type="time" id="prichod" value="${esc(draft.prichod)}"></label>
+          <label><span>Odchod${isToday ? '<button type="button" data-act="now" data-f="odchod">teraz</button>' : ''}</span><input type="time" id="odchod" value="${esc(draft.odchod)}"></label>
+          <button class="full" data-act="bySchedule">${d ? `v škole ${d}` : `Podľa rozvrhu ${data.rozvrh[0].od} – ${lastEnd()}`}</button>
+        </div></div></div>` : ''}
+    ${isT ? `<div class="grp-h"><span>Odučené hodiny</span><button data-act="allLes">${draft.hodiny.size === data.rozvrh.length ? 'Zrušiť všetky' : 'Všetky'}</button></div>
+      <div class="grp">${les}<div class="stepper"><span>Hodiny navyše<small>suplovanie, náhrada</small></span><button data-act="ex" data-v="-1" aria-label="Menej">−</button><output class="num">${draft.navyse}</output><button data-act="ex" data-v="1" aria-label="Viac">+</button></div></div>` : ''}
+    <label class="fld"><span>Poznámka</span><textarea id="pozn" rows="2" placeholder="napr. exkurzia, výmena hodín…">${esc(draft.pozn)}</textarea></label>
+    <div class="sh-foot">${has ? `<button class="btn" data-act="clear" style="color:var(--sick)">Vymazať</button>` : `<button class="btn" data-act="close">Zrušiť</button>`}<button class="btn ink" data-act="save" ${isT && !cnt ? 'disabled' : ''}>Uložiť</button></div>`;
 }
-
 function openConnect(pending) {
-  openSheet(`${sheetHead('Prepojiť toto zariadenie', pending ? 'Zápis je pripravený – po prepojení sa uloží sám' : 'Raz na každom mobile či počítači')}
+  openSheet(`${sheetHead('Prepojiť zariadenie', pending ? 'Zápis je pripravený – po prepojení sa uloží sám' : 'Raz na každom mobile či počítači')}
     <div class="grp"><ol class="steps">
-      <li>Otvor <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → nový token</a></li>
-      <li>Repository access: <b>Only select repositories</b> → <code>${esc(CFG.repo)}</code></li>
-      <li>Permissions → <b>Contents: Read and write</b>, platnosť napr. 1 rok</li>
-      <li>Vygenerovaný kód vlož sem 👇</li></ol></div>
-    <div class="grp"><input type="password" id="tok" placeholder="github_pat_…" autocomplete="off"></div>
-    <div class="sh-foot"><button class="btn" data-act="close">Neskôr</button><button class="btn pri" data-act="saveTok">Prepojiť</button></div>`);
+      <li>Otvor <a href="https://github.com/settings/tokens/new?scopes=public_repo&description=piatky" target="_blank" rel="noopener">GitHub → nový token</a> (prihlásený ako <b>${esc(CFG.owner)}</b>)</li>
+      <li>Expiration: <b>Custom</b>, napr. 31. 7. ${new Date().getFullYear() + 1}</li>
+      <li><code>public_repo</code> je už zaškrtnuté → <b>Generate token</b></li>
+      <li>Skopírovaný kód vlož sem</li></ol></div>
+    <label class="fld"><span>Kód z GitHubu</span><input type="password" id="tok" placeholder="ghp_…" autocomplete="off"></label>
+    <div class="sh-foot"><button class="btn" data-act="close">Neskôr</button><button class="btn ink" data-act="saveTok">Prepojiť</button></div>`);
   setTimeout(() => $('#tok')?.focus(), 350);
 }
+const bossUrl = () => location.origin + location.pathname + '?zastupca';
 function openSettings() {
   const th = store.get('piatky-theme') || 'auto';
-  const bossUrl = location.origin + location.pathname + '?zastupca';
   openSheet(`${sheetHead('Nastavenia')}
     <div class="grp-h"><span>Vzhľad</span></div>
-    <div class="grp" style="padding-top:14px"><div class="segc">${[['auto', 'Systém'], ['light', 'Svetlý'], ['dark', 'Tmavý']].map(([k, l]) => `<button class="${th === k ? 'on' : ''}" data-act="theme" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <div class="grp"><div class="segc">${[['auto', 'Systém'], ['light', 'Svetlý'], ['dark', 'Tmavý']].map(([k, l]) => `<button class="${th === k ? 'on' : ''}" data-act="theme" data-v="${k}">${l}</button>`).join('')}</div></div>
     ${BOSS ? '' : `<div class="grp-h"><span>Zástupca</span></div>
-    <div class="grp"><button class="opt" data-act="bossLink"><span>Poslať odkaz zástupcovi<br><small>Prehľad len na čítanie, bez úprav</small></span>${I.share}</button></div>
+    <div class="grp"><button class="opt" data-act="bossLink"><span>Poslať odkaz zástupcovi<small>Prehľad len na čítanie</small></span>${I.share}</button></div>
     <div class="grp-h"><span>Toto zariadenie</span></div>
-    <div class="grp">${token ? `<div class="opt"><span>Prepojené s GitHubom</span><span style="flex:none;color:var(--ok)">${I.ok}</span></div><button class="opt" data-act="disconnect"><span style="color:var(--sick)">Odpojiť zariadenie</span></button>` : `<button class="opt" data-act="connect"><span>Prepojiť na zápis</span>${I.chev}</button>`}</div>`}
-    <div class="grp"><a class="opt" href="https://github.com/${CFG.owner}/${CFG.repo}/commits/${CFG.branch}/${CFG.path}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><span>História zmien<br><small>${data.upravene ? 'Posledná ' + new Date(data.upravene).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Zatiaľ bez zápisov'}</small></span>${I.chev}</a></div>
-    ${BOSS ? '' : `<p style="color:var(--muted);font-size:13px;text-align:center;margin:4px 0 0">Odkaz zástupcu: ${esc(bossUrl)}</p>`}`);
+    <div class="grp">${token ? `<div class="opt"><span>Prepojené na zápis</span><span style="flex:none;color:var(--ok)">${I.ok}</span></div><button class="opt" data-act="disconnect"><span style="color:var(--sick)">Odpojiť zariadenie</span></button>` : `<button class="opt" data-act="connect"><span>Prepojiť na zápis</span>${I.chev}</button>`}</div>`}
+    <div class="grp"><a class="opt" href="https://github.com/${CFG.owner}/${CFG.repo}/commits/${CFG.branch}/${CFG.path}" target="_blank" rel="noopener"><span>História zmien<small>${data.upravene ? 'Posledná ' + new Date(data.upravene).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Zatiaľ bez zápisov'}</small></span>${I.chev}</a></div>`);
 }
 
 /* ---------- writes ---------- */
@@ -676,35 +735,33 @@ function applyOp(d, op) {
   if (op.t === 'lock') { if (op.v) d.uzavrete[op.m] = op.v; else delete d.uzavrete[op.m]; }
 }
 async function commit(ops, msg) {
-  ops.forEach(op => applyOp(data, op)); render();
+  ops.forEach(op => applyOp(data, op)); animRing = true; render();
   store.set(PENDING, JSON.stringify(JSON.parse(store.get(PENDING) || '[]').concat(ops)));
   store.set('piatky-msg', msg);
-  if (!token) { openConnect(true); return; }
-  await flush();
+  if (!token) { openConnect(true); return false; }
+  return flush();
 }
 async function flush() {
   const queue = JSON.parse(store.get(PENDING) || '[]');
-  if (!queue.length || !token) return;
+  if (!queue.length || !token) return false;
   try {
     for (let attempt = 0; attempt < 3; attempt++) {
       const g = await gh(`contents/${CFG.path}?ref=${CFG.branch}`);
-      if (g.status === 401) throw new Error('prepojenie vypršalo – prepoj zariadenie znova');
+      if (g.status === 401) throw new Error('kód z GitHubu už neplatí – prepoj zariadenie znova');
       if (!g.ok) throw new Error(`chyba ${g.status}`);
       const j = await g.json(), remote = norm(JSON.parse(b64dec(j.content)));
       queue.forEach(op => applyOp(remote, op));
       remote.upravene = new Date().toISOString();
       const p = await gh(`contents/${CFG.path}`, { method: 'PUT', body: JSON.stringify({ message: store.get('piatky-msg') || 'Zápis piatkov', content: b64enc(JSON.stringify(remote, null, 2) + '\n'), sha: j.sha, branch: CFG.branch }) });
       if (p.status === 409 || p.status === 422) continue;
-      if (p.status === 403 || p.status === 404) throw new Error('token nemá právo zápisu – v GitHube nastav Contents: Read and write');
+      if (p.status === 403 || p.status === 404) throw new Error('kód nemá právo zápisu – vytvor nový s public_repo');
       if (!p.ok) throw new Error(`chyba ${p.status}`);
       store.set(PENDING, null); data = remote; render();
       toast('Uložené ✓');
-      return;
+      return true;
     }
     throw new Error('konflikt, skús znova');
-  } catch (e) {
-    toast(`Neuložené: ${e.message}`, 6000);
-  }
+  } catch (e) { toast(`Neuložené: ${e.message}`, 6000); return false; }
 }
 
 /* ---------- exports ---------- */
@@ -727,8 +784,25 @@ function printSheet() {
   window.print();
 }
 
-/* ---------- interactions ---------- */
-function setTab(t) { tab = t; bulkArmed = false; render(); window.scrollTo({ top: 0 }); }
+/* ---------- actions ---------- */
+async function doAction(a, ds, el) {
+  switch (a) {
+    case 'arrive': { const t = nowHM(); await commit([{ t: 'merge', ds, v: { prichod: t } }], `${ds}: príchod ${t}`); break; }
+    case 'leave': {
+      const t = nowHM(), e = data.zaznamy[ds] || {};
+      navigator.vibrate?.([12, 40, 12]);
+      await commit([{ t: 'merge', ds, v: { odchod: t, stav: e.stav || 'oducene', hodiny: e.hodiny || allLessons() } }], `${ds}: odchod ${t}, odučené`);
+      break;
+    }
+    case 'quick': navigator.vibrate?.([12, 40, 12]); await commit([{ t: 'set', ds, v: { stav: 'oducene', hodiny: allLessons() } }], `${ds}: odučené ${data.rozvrh.length} h`); break;
+  }
+}
+async function shareBoss() {
+  const url = bossUrl();
+  if (navigator.share) { try { await navigator.share({ title: `Piatky – ${data.ucitel}`, text: 'Prehľad mojich odučených piatkov', url }); return; } catch { return; } }
+  copyText(url, 'Odkaz pre zástupcu skopírovaný ✓');
+}
+function setTab(t) { tab = t; bulkArmed = false; animRing = t === 'dnes'; render(); window.scrollTo({ top: 0 }); }
 function setMonth(m) { month = m; history.replaceState(null, '', location.search + '#' + m); tab = 'mesiac'; render(); }
 function stepMonth(dir) { const ms = monthsOfYear(), i = ms.indexOf(month) + dir; if (i >= 0 && i < ms.length) setMonth(ms[i]); }
 async function copyText(txt, ok) {
@@ -740,7 +814,7 @@ async function copyText(txt, ok) {
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, ds = b.dataset.d;
-  if (a !== 'bulk' && bulkArmed) { bulkArmed = false; }
+  if (a !== 'bulk') bulkArmed = false;
   switch (a) {
     case 'tab': setTab(b.dataset.t); break;
     case 'prev': stepMonth(-1); break;
@@ -753,23 +827,11 @@ document.addEventListener('click', async ev => {
     case 'connect': openConnect(false); break;
     case 'disconnect': token = null; store.set('piatky-token', null); closeSheet(); toast('Zariadenie odpojené'); break;
     case 'theme': { const v = b.dataset.v; store.set('piatky-theme', v === 'auto' ? null : v); applyTheme(); openSettings(); break; }
-    case 'bossLink': {
-      const url = location.origin + location.pathname + '?zastupca';
-      if (navigator.share) { try { await navigator.share({ title: `Piatky – ${data.ucitel}`, text: 'Prehľad mojich odučených piatkov', url }); } catch {} }
-      else copyText(url, 'Odkaz pre zástupcu skopírovaný ✓');
-      break;
-    }
-    case 'arrive': { const t = nowHM(); await commit([{ t: 'merge', ds, v: { prichod: t } }], `${ds}: príchod ${t}`); break; }
-    case 'leave': {
-      const t = nowHM(), e = data.zaznamy[ds] || {};
-      confetti(b);
-      await commit([{ t: 'merge', ds, v: { odchod: t, stav: e.stav || 'oducene', hodiny: e.hodiny || allLessons() } }], `${ds}: odchod ${t}, odučené`);
-      break;
-    }
-    case 'quick': confetti(b); await commit([{ t: 'set', ds, v: { stav: 'oducene', hodiny: allLessons() } }], `${ds}: odučené ${data.rozvrh.length} h`); break;
+    case 'bossLink': shareBoss(); break;
+    case 'arrive': case 'quick': await doAction(a, ds, b); break;
     case 'bulk': {
       if (!bulkArmed) { bulkArmed = true; render(); break; }
-      bulkArmed = false; const td = todos(); confetti();
+      bulkArmed = false; const td = todos();
       await commit(td.map(d => ({ t: 'set', ds: d, v: { stav: 'oducene', hodiny: allLessons() } })), `doplnené odučené piatky (${td.length})`);
       break;
     }
@@ -786,13 +848,16 @@ document.addEventListener('click', async ev => {
       if (draft.stav === 'oducene') { v.hodiny = [...draft.hodiny].sort((p, q) => p - q); if (draft.navyse) v.navyse = draft.navyse; }
       if (draft.stav === 'oducene' || draft.stav === 'odpadlo') { if (draft.prichod) v.prichod = draft.prichod; if (draft.odchod) v.odchod = draft.odchod; }
       if (pozn) v.pozn = pozn;
-      const was = info(d0).st, h = v.hodiny ? v.hodiny.length + (v.navyse || 0) : 0;
+      const h = v.hodiny ? v.hodiny.length + (v.navyse || 0) : 0;
       closeSheet();
-      if (v.stav === 'oducene' && was !== 'oducene' && was !== 'ciastocne') confetti();
       await commit([{ t: 'set', ds: d0, v }], `${d0}: ${ST[v.stav].label.toLowerCase()}${h ? ` ${h} h` : ''}`);
       break;
     }
-    case 'lock': confetti(); await commit([{ t: 'lock', m: month, v: todayIso() }], `${month}: mesiac uzavretý`); break;
+    case 'lockShare': {
+      const ok = await commit([{ t: 'lock', m: month, v: todayIso() }], `${month}: mesiac uzavretý`);
+      confetti(); if (ok !== false) setTimeout(shareBoss, 600);
+      break;
+    }
     case 'unlock': await commit([{ t: 'lock', m: month, v: null }], `${month}: mesiac otvorený`); break;
     case 'copy': copyText(payText(stats(fridaysOf(month)), month, true), 'Skopírované ✓'); break;
     case 'print': printSheet(); break;
@@ -805,15 +870,35 @@ document.addEventListener('click', async ev => {
         const r = await fetch(API, { headers: { Authorization: `Bearer ${t}`, Accept: 'application/vnd.github+json' } });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(r.status === 401 ? 'kód je neplatný alebo neúplný' : r.status === 404 ? `kód nemá prístup k repozitáru ${CFG.repo}` : `chyba ${r.status}`);
-        if (!j.permissions?.push) throw new Error('chýba právo Contents: Read and write');
+        if (!j.permissions?.push) throw new Error('kód nemá právo zápisu');
         token = t; store.set('piatky-token', t); closeSheet(); toast('Prepojené ✓'); await flush();
       } catch (e) { b.textContent = 'Prepojiť'; toast('Nepodarilo sa: ' + e.message, 6000); }
       break;
     }
   }
 });
+
+/* hold-to-confirm */
+let holdTimer = null, holdEl = null, holdDone = false;
+const holdStart = el => {
+  holdEl = el; holdDone = false; el.classList.add('holding'); navigator.vibrate?.(8);
+  holdTimer = setTimeout(async () => { holdDone = true; el.classList.remove('holding'); await doAction(el.dataset.hold, el.dataset.d, el); }, 600);
+};
+const holdEnd = () => {
+  if (!holdEl) return;
+  clearTimeout(holdTimer); holdEl.classList.remove('holding');
+  if (!holdDone) toast('Podrž tlačidlo, kým sa naplní');
+  holdEl = null;
+};
+document.addEventListener('pointerdown', e => { const el = e.target.closest('[data-hold]'); if (el && e.button === 0) { e.preventDefault(); holdStart(el); } });
+document.addEventListener('pointerup', holdEnd);
+document.addEventListener('pointercancel', holdEnd);
+document.addEventListener('contextmenu', e => { if (e.target.closest('[data-hold]')) e.preventDefault(); });
+
 $('#scrim').addEventListener('click', closeSheet);
 document.addEventListener('keydown', e => {
+  const h = e.target.closest?.('[data-hold]');
+  if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); doAction(h.dataset.hold, h.dataset.d, h); return; }
   if (e.key === 'Escape') closeSheet();
   if ($('#sheet').classList.contains('on') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
   if (tab === 'mesiac' && e.key === 'ArrowLeft') stepMonth(-1);
@@ -836,22 +921,19 @@ applyTheme();
 /* ---------- toast & confetti ---------- */
 let tt;
 function toast(msg, ms = 2400) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), ms); }
-function confetti(origin) {
+function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv = $('#fx'), ctx = cv.getContext('2d'), dpr = devicePixelRatio || 1;
   cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const cs = getComputedStyle(document.documentElement);
-  const cols = ['--ok', '--vac', '--todo', '--cancel', '--part', '--sick'].map(v => cs.getPropertyValue(v).trim());
-  const r = origin?.getBoundingClientRect?.();
-  const ox = r ? r.left + r.width / 2 : innerWidth / 2, oy = r ? r.top + r.height / 2 : innerHeight * .4;
-  const P = Array.from({ length: 120 }, () => { const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 8; return { x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, w: 5 + Math.random() * 6, h: 4 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[(Math.random() * cols.length) | 0] }; });
+  const cols = ['--ok', '--extra', '--vac', '--hol', '--ok'].map(v => cs.getPropertyValue(v).trim());
+  const P = Array.from({ length: 110 }, () => { const a = -Math.PI / 2 + (Math.random() - .5) * 1.6, v = 7 + Math.random() * 8; return { x: innerWidth / 2, y: innerHeight * .55, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 5 + Math.random() * 5, h: 3 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[(Math.random() * cols.length) | 0] }; });
   let f = 0;
   (function tick() {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-    for (const p of P) { p.vy += .3; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.max(0, 1 - f / 110); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore(); }
-    if (++f < 120) requestAnimationFrame(tick); else ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of P) { p.vy += .28; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.max(0, 1 - f / 120); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore(); }
+    if (++f < 130) requestAnimationFrame(tick); else ctx.clearRect(0, 0, innerWidth, innerHeight);
   })();
-  navigator.vibrate?.(25);
 }
 
 /* ---------- boot ---------- */
@@ -869,9 +951,9 @@ async function boot() {
 }
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState !== 'visible' || !data || $('#sheet').classList.contains('on')) return;
-  try { const d = await loadData(); if (d.upravene !== data.upravene) { data = d; render(); } else render(); } catch {}
+  try { const d = await loadData(); if (d.upravene !== data.upravene) data = d; render(); } catch {}
 });
-setInterval(() => { if (data && tab === 'dnes' && !$('#sheet').classList.contains('on') && document.visibilityState === 'visible') render(); }, 30000);
+setInterval(() => { if (data && tab === 'dnes' && !$('#sheet').classList.contains('on') && !holdEl && document.visibilityState === 'visible') render(); }, 30000);
 boot();
 })();
 </script>
