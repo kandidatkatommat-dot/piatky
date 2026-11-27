@@ -1,36 +1,30 @@
-# Piatky – výkaz odučených hodín
+# Piatky – odučené piatky a hodiny
 
-Malá webová appka (jedna stránka, bez servera) na evidenciu odučených piatkov.
-Učiteľ zapisuje z mobilu, nadriadený len otvorí odkaz a vidí, koľko piatkov a hodín je odučených.
+Webová appka na evidenciu odučených piatkov (7 vyučovacích hodín, 07:50–14:10).
+Ja zapisujem z mobilu alebo PC, zástupca má prehľad len na čítanie.
 
-## Ako to funguje
-- Všetky údaje sú v `data.json` v tomto repozitári. Každý zápis je commit, takže **história zmien** je dohľadateľná.
-- Stránka číta `data.json` cez GitHub API, takže zmenu vidno okamžite (nečaká sa na nový build Pages).
-- Zápis funguje len v **režime učiteľa**: v pätičke stránky klikni na „Režim učiteľa“ a vlož fine-grained token.
+| Kto | Odkaz |
+|---|---|
+| Ja (zápis) | https://kandidatkatommat-dot.github.io/piatky/ |
+| Zástupca (len prehľad) | https://kandidatkatommat-dot.github.io/piatky/?zastupca |
 
-## Token pre režim učiteľa (raz na zariadenie)
+## Karty
+- **Dnes** – príchod, odchod, „Odučené“ jedným ťuknutím, dnešný rozvrh, piatky na doplnenie.
+- **Mesiac** – odučené piatky a hodiny, podklad pre výplatu (kopírovať, PDF, CSV), zoznam piatkov.
+- **Rok** – súčty za školský rok, mozaika všetkých piatkov, prehľad mesiacov.
+
+## Kde sú dáta
+- Všetky zápisy sú v `data.json` v tomto repozitári. Každý zápis = jeden commit, takže história zmien je dohľadateľná.
+- Stránka číta `data.json` priamo cez GitHub API, zmenu vidno hneď.
+
+## Prepojenie zariadenia (raz na mobile, raz na PC)
+Pri prvom uložení sa appka opýta na kód z GitHubu:
 1. GitHub → Settings → Developer settings → Fine-grained tokens → **Generate new token**.
 2. Repository access: **Only select repositories** → `piatky`.
 3. Permissions → Repository permissions → **Contents: Read and write**.
-4. Token vlož do appky. Uloží sa len v prehliadači toho zariadenia.
+4. Kód vlož do appky. Uloží sa len v tom zariadení, rozpracovaný zápis sa potom odošle sám.
 
-## Stavy piatku
-| Stav | Význam |
-|---|---|
-| Odučené | všetkých 7 hodín (alebo len vybrané = čiastočne) + prípadné hodiny navyše |
-| Dovolenka | dovolenka |
-| PN / OČR | práceneschopnosť, ošetrovanie člena rodiny |
-| Odpadlo | vyučovanie odpadlo zo strany školy (akcia, výlet…) |
-| Sviatok / prázdniny | predvyplnené v `data.json` → `volno` |
-
-## Úpravy bez kódu (v `data.json`)
-- `rozvrh` – hodiny, časy a predmety (aktuálne hodiny 2–8, 07:50–14:10).
-- `volno` – sviatky a prázdniny pripadajúce na piatok. **Jarné prázdniny** závisia od kraja, doplň ich podľa svojej školy.
+## Úpravy bez kódu (`data.json`)
+- `rozvrh` – hodiny, časy, predmety.
+- `volno` – sviatky a prázdniny na piatok. **Jarné prázdniny** doplň podľa kraja.
 - `zaciatok`, `koniec` – prvý a posledný piatok školského roka.
-
-## Pre nadriadeného
-- **Kopírovať** – hotová veta pre mzdovú učtáreň.
-- **Výkaz / PDF** – tlačový výkaz s podpismi.
-- **CSV** – za mesiac alebo za celý rok (otvorí sa v Exceli).
-- **Odkaz** – priamy odkaz na konkrétny mesiac (`…/#2026-11`).
-- „Uzavretý“ mesiac = učiteľ potvrdil, že údaje sú finálne.
