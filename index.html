@@ -482,8 +482,15 @@ function renderBanner() {
   const t = todayIso();
   const te = data.zaznamy[t];
   if (fridays.includes(t) && !data.volno[t]) {
+    const over = nowHM() >= data.rozvrh.at(-1).do;
+    if (!te && over) {
+      el.innerHTML = `<p><b>Dnes je piatok 🎓</b>Vyučovanie skončilo – všetkých ${data.rozvrh.length} hodín odučených?</p>
+        <button class="btn ghost" data-act="open" data-d="${t}">Iné…</button>
+        <button class="btn primary" data-act="quick" data-d="${t}">${IC.ok} Odučené</button>`;
+      el.classList.add('on'); return;
+    }
     if (!te) {
-      el.innerHTML = `<p><b>Dobré ráno, je piatok 🎓</b>Zapíš príchod do školy</p>
+      el.innerHTML = `<p><b>${nowHM() < '11:00' ? 'Dobré ráno' : 'Ahoj'}, je piatok 🎓</b>Zapíš príchod do školy</p>
         <button class="btn ghost" data-act="open" data-d="${t}">Iné…</button>
         <button class="btn primary" data-act="arrive" data-d="${t}">${IC.future} Príchod ${nowHM()}</button>`;
       el.classList.add('on'); return;
@@ -698,14 +705,15 @@ function renderEditor() {
   const les = data.rozvrh.map(l => `<button class="les${draft.hodiny.has(l.c) ? ' on' : ''}" data-act="les" data-c="${l.c}"><b>${l.c}</b><div class="p">${esc(l.predmet)}<small>${esc(l.trieda)}</small></div><div class="r"><span class="tm">${l.od}–${l.do}</span><span class="chk">${IC.ok}</span></div></button>`).join('');
   const has = !!data.zaznamy[draft.ds];
   const showT = draft.stav === 'oducene' || draft.stav === 'odpadlo';
+  const isToday = draft.ds === todayIso();
   const d = dur(draft.prichod, draft.odchod);
   $('#editor').innerHTML = `
     <div class="seg-st">${opts.map(k => `<button class="${draft.stav === k ? 'sel' : ''}" style="--c:${ST[k].c}" data-act="st" data-s="${k}">${IC[ST[k].ic]}${lab[k]}</button>`).join('')}
       ${has ? `<button style="--c:var(--faint)" data-act="clear">${IC.x}Vymazať</button>` : ''}</div>
-    ${showT ? `<p class="lbl">Dochádzka${d ? ` · v škole ${d}` : ''}</p>
+    ${showT ? `<p class="lbl">Dochádzka${d ? ` · v škole ${d}` : ''}<button data-act="bySchedule">podľa rozvrhu ${data.rozvrh[0].od}–${data.rozvrh.at(-1).do}</button></p>
       <div class="times">
-        <label><span>Príchod<button type="button" data-act="now" data-f="prichod">teraz</button></span><input type="time" id="prichod" value="${esc(draft.prichod)}"></label>
-        <label><span>Odchod<button type="button" data-act="now" data-f="odchod">teraz</button></span><input type="time" id="odchod" value="${esc(draft.odchod)}"></label>
+        <label><span>Príchod${isToday ? '<button type="button" data-act="now" data-f="prichod">teraz</button>' : ''}</span><input type="time" id="prichod" value="${esc(draft.prichod)}"></label>
+        <label><span>Odchod${isToday ? '<button type="button" data-act="now" data-f="odchod">teraz</button>' : ''}</span><input type="time" id="odchod" value="${esc(draft.odchod)}"></label>
       </div>` : ''}
     ${isT ? `<p class="lbl">Odučené hodiny · ${draft.hodiny.size}/${data.rozvrh.length}<button data-act="allLes">${draft.hodiny.size === data.rozvrh.length ? 'Žiadna' : 'Všetky'}</button></p>
       <div class="lessons">${les}</div>
@@ -807,6 +815,11 @@ document.addEventListener('click', async ev => {
     case 'goto': flashDate = ds; setMonth(ds.slice(0, 7)); openDay(ds); break;
     case 'close': closeSheet(); break;
     case 'login': openToken(); break;
+    case 'quick':
+      confetti(b);
+      await commit([{ t: 'set', ds, v: { stav: 'oducene', hodiny: allLessons() } }], `${ds}: odučené ${data.rozvrh.length} h`);
+      break;
+    case 'bySchedule': syncDraft(); draft.prichod = data.rozvrh[0].od; draft.odchod = data.rozvrh.at(-1).do; renderEditor(); break;
     case 'arrive': {
       const t = nowHM();
       await commit([{ t: 'merge', ds, v: { prichod: t } }], `${ds}: príchod ${t}`);
@@ -862,9 +875,9 @@ document.addEventListener('click', async ev => {
       try {
         const r = await fetch(API, { headers: { Authorization: `Bearer ${t}`, Accept: 'application/vnd.github+json' } });
         const j = await r.json();
-        if (!r.ok || !j.permissions?.push) throw new Error(r.ok ? 'token nemá právo zápisu' : `chyba ${r.status}`);
+        if (!r.ok || !j.permissions?.push) throw new Error(r.ok ? 'token nemá právo zápisu (Contents: Read and write)' : r.status === 401 ? 'neplatný alebo expirovaný token – skontroluj, či si ho skopíroval celý' : r.status === 404 ? `token nemá prístup k repozitáru ${CFG.repo}` : `chyba ${r.status}`);
         token = t; store.set('piatky-token', t); closeSheet(); render(); toast('Režim učiteľa zapnutý ✓'); flush();
-      } catch (e) { b.textContent = 'Overiť a prihlásiť'; toast('Token nefunguje: ' + e.message, 4000); }
+      } catch (e) { b.textContent = 'Overiť a prihlásiť'; toast('Token nefunguje: ' + e.message, 6000); }
       break;
     }
   }
