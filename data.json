@@ -60,7 +60,48 @@
     "2027-01-01": "Deň vzniku SR · vianočné prázdniny",
     "2027-03-26": "Veľký piatok · veľkonočné prázdniny"
   },
-  "zaznamy": {},
+  "zaznamy": {
+    "2026-11-06": {
+      "stav": "oducene",
+      "hodiny": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "2026-11-20": {
+      "stav": "oducene",
+      "hodiny": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "2026-11-13": {
+      "stav": "dovolenka",
+      "pozn": "1x - cvičenia z operačných systémov \n6x - programovanie 4.AT mala stuzkovu"
+    },
+    "2026-11-27": {
+      "stav": "oducene",
+      "hodiny": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  },
   "uzavrete": {},
-  "upravene": null
+  "upravene": "2026-11-27T16:30:42.905Z"
 }
