@@ -235,6 +235,11 @@ footer .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .les .chk svg{width:14px;height:14px;opacity:0}
 .les.on .chk svg{opacity:1}
 .les.ro{cursor:default}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.times label{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.times label span{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:600}
+.times label span button{color:var(--accent);font-size:12px;font-weight:700}
+.times input{font:700 22px "Bricolage Grotesque",Inter,sans-serif;color:var(--text);background:transparent;border:0;padding:0;outline:none;width:100%;color-scheme:inherit}
 .stepper{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
 .stepper span{flex:1;font-size:14px}
 .stepper span small{display:block;color:var(--muted);font-size:12px}
@@ -428,9 +433,13 @@ function info(ds) {
     }
     return { ds, st: e.stav, lessons: [], hours: 0, extra: 0, e };
   }
-  if (data.volno[ds]) return { ds, st: 'volno', lessons: [], hours: 0, extra: 0, label: data.volno[ds] };
-  return { ds, st: ds <= todayIso() ? 'nezadane' : 'buduce', lessons: [], hours: 0, extra: 0 };
+  if (data.volno[ds]) return { ds, st: 'volno', lessons: [], hours: 0, extra: 0, label: data.volno[ds], e };
+  return { ds, st: ds <= todayIso() ? 'nezadane' : 'buduce', lessons: [], hours: 0, extra: 0, e };
 }
+const nowHM = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const mins = hm => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
+const dur = (a, b) => { if (!a || !b) return ''; const x = mins(b) - mins(a); return x > 0 ? `${Math.floor(x / 60)} h ${pad(x % 60)} min` : ''; };
+const times = e => (e?.prichod || e?.odchod) ? `${e.prichod || '?'} – ${e.odchod || '?'}` : '';
 
 function monthsOfYear() {
   const out = []; const s = parse(data.zaciatok), e = parse(data.koniec);
@@ -469,13 +478,22 @@ function renderBanner() {
   const el = $('#banner'); el.classList.remove('on'); el.innerHTML = '';
   if (!token) return;
   const t = todayIso();
-  if (fridays.includes(t) && !data.zaznamy[t] && !data.volno[t]) {
-    el.innerHTML = `<p><b>Dnes je piatok 🎓</b>Všetkých ${data.rozvrh.length} hodín odučených?</p>
-      <button class="btn ghost" data-act="open" data-d="${t}">Iné…</button>
-      <button class="btn primary" data-act="quick" data-d="${t}">${IC.ok} Odučené</button>`;
-    el.classList.add('on'); return;
+  const te = data.zaznamy[t];
+  if (fridays.includes(t) && !data.volno[t]) {
+    if (!te) {
+      el.innerHTML = `<p><b>Dobré ráno, je piatok 🎓</b>Zapíš príchod do školy</p>
+        <button class="btn ghost" data-act="open" data-d="${t}">Iné…</button>
+        <button class="btn primary" data-act="arrive" data-d="${t}">${IC.future} Príchod ${nowHM()}</button>`;
+      el.classList.add('on'); return;
+    }
+    if (te.prichod && !te.odchod && (!te.stav || te.stav === 'oducene')) {
+      el.innerHTML = `<p><b>V škole od ${esc(te.prichod)}</b>Pri odchode ťukni – piatok sa zapíše ako odučený</p>
+        <button class="btn ghost" data-act="open" data-d="${t}">Upraviť</button>
+        <button class="btn primary" data-act="leave" data-d="${t}">${IC.ok} Odchod ${nowHM()}</button>`;
+      el.classList.add('on'); return;
+    }
   }
-  const todo = fridays.filter(f => info(f).st === 'nezadane');
+  const todo = fridays.filter(f => f !== t && info(f).st === 'nezadane');
   if (todo.length) {
     el.innerHTML = `<p><b>${todo.length} ${plural(todo.length, 'piatok čaká', 'piatky čakajú', 'piatkov čaká')} na zadanie</b>Najstarší: ${dm(todo[0])}${parse(todo[0]).getFullYear()}</p>
       <button class="btn primary" data-act="goto" data-d="${todo[0]}">Doplniť</button>`;
@@ -579,8 +597,10 @@ function renderList() {
   $('#list').innerHTML = list.length ? list.map((ds, i) => {
     const x = info(ds), st = ST[x.st];
     let title = st.label, sub = '';
-    if (x.st === 'oducene' || x.st === 'ciastocne') sub = summarizeLessons(x.lessons) + (x.extra ? ` · +${x.extra} navyše` : '');
+    const inSchool = x.st === 'nezadane' && x.e?.prichod;
+    if (x.st === 'oducene' || x.st === 'ciastocne') sub = [times(x.e), summarizeLessons(x.lessons) + (x.extra ? ` · +${x.extra} navyše` : '')].filter(Boolean).join(' · ');
     else if (x.st === 'volno') sub = x.label || 'Voľno';
+    else if (inSchool) { title = `V škole od ${x.e.prichod}`; sub = 'Vyučovanie prebieha'; }
     else if (x.st === 'nezadane') sub = token ? 'Ťukni a zadaj' : 'Čaká na zápis';
     else if (x.st === 'buduce') sub = `${data.rozvrh[0].od} – ${data.rozvrh.at(-1).do}`;
     if (x.e?.pozn) sub = x.e.pozn + (sub ? ' · ' + sub : '');
@@ -589,7 +609,7 @@ function renderList() {
     return `<button class="fri s-${x.st === 'buduce' ? 'future' : x.st === 'nezadane' ? 'todo' : x.st}${flashDate === ds ? ' flash' : ''}" style="--c:${st.c};animation-delay:${i * 60}ms;${x.st === 'buduce' ? '' : ''}" data-act="open" data-d="${ds}">
       <div class="d"><b>${d.getDate()}</b><span>${MSHORT[d.getMonth()]}</span></div>
       <div class="m">
-        <div class="ttl">${st.label}${x.hours ? `<span class="h">${x.hours} h</span>` : ''}${ds === t ? '<span class="today">dnes</span>' : ''}</div>
+        <div class="ttl">${esc(title)}${x.hours ? `<span class="h">${x.hours} h</span>` : ''}${ds === t ? '<span class="today">dnes</span>' : ''}</div>
         <div class="sub">${esc(sub)}</div>
         <div class="pills">${pills}</div>
       </div>
@@ -650,25 +670,39 @@ function openDay(ds) {
   const head = `<div class="sh-h"><h4 class="display">Piatok ${d.getDate()}. ${MGEN[d.getMonth()]}<small>${ST[x.st].label}${x.label ? ' · ' + esc(x.label) : ''}</small></h4><button class="iconbtn" data-act="close" aria-label="Zavrieť">${IC.x}</button></div>`;
   if (!token) {
     const les = data.rozvrh.map(l => `<div class="les ro${x.lessons.includes(l.c) ? ' on' : ''}"><b>${l.c}</b><div class="p">${esc(l.predmet)}<small>${esc(l.trieda)}</small></div><div class="r"><span class="tm">${l.od}–${l.do}</span><span class="chk">${IC.ok}</span></div></div>`).join('');
-    openSheet(`${head}${x.e?.pozn ? `<div class="note-ro">${esc(x.e.pozn)}</div>` : ''}<p class="lbl">Vyučovacie hodiny · ${x.hours} h${x.extra ? ` (+${x.extra} navyše)` : ''}</p><div class="lessons">${les}</div>`);
+    const tm = times(x.e) ? `<div class="note-ro"><b>Príchod ${esc(x.e.prichod || '–')} · Odchod ${esc(x.e.odchod || '–')}</b>${dur(x.e.prichod, x.e.odchod) ? ` · v škole ${dur(x.e.prichod, x.e.odchod)}` : ''}</div>` : '';
+    openSheet(`${head}${tm}${x.e?.pozn ? `<div class="note-ro">${esc(x.e.pozn)}</div>` : ''}<p class="lbl">Vyučovacie hodiny · ${x.hours} h${x.extra ? ` (+${x.extra} navyše)` : ''}</p><div class="lessons">${les}</div>`);
     return;
   }
   const lock = data.uzavrete[ds.slice(0, 7)];
   const e = data.zaznamy[ds];
-  draft = { ds, stav: e?.stav || (x.st === 'volno' ? 'volno' : 'oducene'), hodiny: new Set(e?.hodiny ?? allLessons()), navyse: e?.navyse || 0, pozn: e?.pozn || '' };
+  draft = { ds, stav: e?.stav || (x.st === 'volno' ? 'volno' : 'oducene'), hodiny: new Set(e?.hodiny ?? allLessons()), navyse: e?.navyse || 0, pozn: e?.pozn || '', prichod: e?.prichod || '', odchod: e?.odchod || '' };
   openSheet(`${head}${lock ? `<div class="state lock" style="margin:0 0 14px">${IC.lock}<span class="sp">Mesiac je uzavretý. Zmenu urob len po dohode.</span></div>` : ''}<div id="editor"></div>`);
   renderEditor();
 }
 
+function syncDraft() {
+  if (!draft) return;
+  if ($('#pozn')) draft.pozn = $('#pozn').value;
+  if ($('#prichod')) draft.prichod = $('#prichod').value;
+  if ($('#odchod')) draft.odchod = $('#odchod').value;
+}
 function renderEditor() {
   const opts = ['oducene', 'dovolenka', 'pn', 'odpadlo', 'volno'];
   const lab = { oducene: 'Odučené', dovolenka: 'Dovolenka', pn: 'PN / OČR', odpadlo: 'Odpadlo', volno: 'Sviatok' };
   const isT = draft.stav === 'oducene';
   const les = data.rozvrh.map(l => `<button class="les${draft.hodiny.has(l.c) ? ' on' : ''}" data-act="les" data-c="${l.c}"><b>${l.c}</b><div class="p">${esc(l.predmet)}<small>${esc(l.trieda)}</small></div><div class="r"><span class="tm">${l.od}–${l.do}</span><span class="chk">${IC.ok}</span></div></button>`).join('');
   const has = !!data.zaznamy[draft.ds];
+  const showT = draft.stav === 'oducene' || draft.stav === 'odpadlo';
+  const d = dur(draft.prichod, draft.odchod);
   $('#editor').innerHTML = `
     <div class="seg-st">${opts.map(k => `<button class="${draft.stav === k ? 'sel' : ''}" style="--c:${ST[k].c}" data-act="st" data-s="${k}">${IC[ST[k].ic]}${lab[k]}</button>`).join('')}
       ${has ? `<button style="--c:var(--faint)" data-act="clear">${IC.x}Vymazať</button>` : ''}</div>
+    ${showT ? `<p class="lbl">Dochádzka${d ? ` · v škole ${d}` : ''}</p>
+      <div class="times">
+        <label><span>Príchod<button type="button" data-act="now" data-f="prichod">teraz</button></span><input type="time" id="prichod" value="${esc(draft.prichod)}"></label>
+        <label><span>Odchod<button type="button" data-act="now" data-f="odchod">teraz</button></span><input type="time" id="odchod" value="${esc(draft.odchod)}"></label>
+      </div>` : ''}
     ${isT ? `<p class="lbl">Odučené hodiny · ${draft.hodiny.size}/${data.rozvrh.length}<button data-act="allLes">${draft.hodiny.size === data.rozvrh.length ? 'Žiadna' : 'Všetky'}</button></p>
       <div class="lessons">${les}</div>
       <div class="stepper"><span>Hodiny navyše<small>suplovanie, akcia, náhrada</small></span><button data-act="ex" data-v="-1" aria-label="Menej">−</button><output>${draft.navyse}</output><button data-act="ex" data-v="1" aria-label="Viac">+</button></div>` : ''}
@@ -695,6 +729,7 @@ function openToken() {
 const PENDING = 'piatky-pending';
 function applyOp(d, op) {
   if (op.t === 'set') { if (op.v) d.zaznamy[op.ds] = op.v; else delete d.zaznamy[op.ds]; }
+  if (op.t === 'merge') d.zaznamy[op.ds] = { ...(d.zaznamy[op.ds] || {}), ...op.v };
   if (op.t === 'lock') { if (op.v) d.uzavrete[op.m] = op.v; else delete d.uzavrete[op.m]; }
 }
 async function commit(ops, msg) {
@@ -728,19 +763,19 @@ async function flush(msg) {
 
 /* ---------- exports ---------- */
 function csv(list, name) {
-  const rows = [['Dátum', 'Stav', 'Odučené hodiny', 'Z toho navyše', 'Čísla hodín', 'Poznámka']];
-  for (const ds of list) { const x = info(ds); rows.push([dm(ds) + parse(ds).getFullYear(), ST[x.st].label, x.hours, x.extra, x.lessons.join(' '), x.e?.pozn || x.label || '']); }
+  const rows = [['Dátum', 'Stav', 'Príchod', 'Odchod', 'Odučené hodiny', 'Z toho navyše', 'Čísla hodín', 'Poznámka']];
+  for (const ds of list) { const x = info(ds); rows.push([dm(ds) + parse(ds).getFullYear(), ST[x.st].label, x.e?.prichod || '', x.e?.odchod || '', x.hours, x.extra, x.lessons.join(' '), x.e?.pozn || x.label || '']); }
   const txt = '﻿' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function printSheet() {
   const list = fridaysOf(month), s = stats(list), [y, m] = month.split('-').map(Number);
-  const rows = list.map(ds => { const x = info(ds); return `<tr><td>${dm(ds)}${y}</td><td>${ST[x.st].label}${x.label ? ' – ' + esc(x.label) : ''}</td><td class="n">${x.hours || ''}</td><td>${x.lessons.join(', ')}</td><td>${esc(x.e?.pozn || '')}</td></tr>`; }).join('');
+  const rows = list.map(ds => { const x = info(ds); return `<tr><td>${dm(ds)}${y}</td><td>${ST[x.st].label}${x.label ? ' – ' + esc(x.label) : ''}</td><td>${esc(times(x.e))}</td><td class="n">${x.hours || ''}</td><td>${x.lessons.join(', ')}</td><td>${esc(x.e?.pozn || '')}</td></tr>`; }).join('');
   $('#print').innerHTML = `<h1>Výkaz odučených hodín – ${MONTHS[m - 1]} ${y}</h1>
     <div class="meta">${esc(data.ucitel)} · školský rok ${esc(data.skolskyRok)} · vyučovanie v piatok ${data.rozvrh[0].od}–${data.rozvrh.at(-1).do}, ${data.rozvrh.length} vyučovacích hodín</div>
-    <table><thead><tr><th>Dátum</th><th>Stav</th><th>Hodiny</th><th>Čísla hodín</th><th>Poznámka</th></tr></thead><tbody>${rows}</tbody>
-    <tfoot><tr><th>Spolu</th><th>${s.taught} z ${s.planned} piatkov</th><th class="n">${s.hours}</th><th colspan="2"></th></tr></tfoot></table>
+    <table><thead><tr><th>Dátum</th><th>Stav</th><th>Príchod – odchod</th><th>Hodiny</th><th>Čísla hodín</th><th>Poznámka</th></tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><th>Spolu</th><th>${s.taught} z ${s.planned} piatkov</th><th></th><th class="n">${s.hours}</th><th colspan="2"></th></tr></tfoot></table>
     <p class="sum">${payText(s, month, false)}</p>
     <div class="sig"><div>Dátum a podpis učiteľa</div><div>Dátum a podpis nadriadeného</div></div>`;
   window.print();
@@ -767,19 +802,29 @@ document.addEventListener('click', async ev => {
     case 'open': openDay(ds); break;
     case 'goto': flashDate = ds; setMonth(ds.slice(0, 7)); openDay(ds); break;
     case 'close': closeSheet(); break;
-    case 'quick':
-      confetti(b);
-      await commit([{ t: 'set', ds, v: { stav: 'oducene', hodiny: allLessons() } }], `${ds}: odučené ${data.rozvrh.length} h`);
+    case 'arrive': {
+      const t = nowHM();
+      await commit([{ t: 'merge', ds, v: { prichod: t } }], `${ds}: príchod ${t}`);
       break;
-    case 'st': draft.pozn = $('#pozn').value; draft.stav = b.dataset.s; renderEditor(); break;
-    case 'les': { draft.pozn = $('#pozn').value; const c = +b.dataset.c; draft.hodiny.has(c) ? draft.hodiny.delete(c) : draft.hodiny.add(c); renderEditor(); break; }
-    case 'allLes': draft.pozn = $('#pozn').value; draft.hodiny = draft.hodiny.size === data.rozvrh.length ? new Set() : new Set(allLessons()); renderEditor(); break;
-    case 'ex': draft.pozn = $('#pozn').value; draft.navyse = Math.max(0, Math.min(10, draft.navyse + +b.dataset.v)); renderEditor(); break;
+    }
+    case 'leave': {
+      const t = nowHM(), e = data.zaznamy[ds] || {};
+      confetti(b);
+      await commit([{ t: 'merge', ds, v: { odchod: t, stav: e.stav || 'oducene', hodiny: e.hodiny || allLessons() } }], `${ds}: odchod ${t}, odučené`);
+      break;
+    }
+    case 'now': syncDraft(); draft[b.dataset.f] = nowHM(); renderEditor(); break;
+    case 'st': syncDraft(); draft.stav = b.dataset.s; renderEditor(); break;
+    case 'les': { syncDraft(); const c = +b.dataset.c; draft.hodiny.has(c) ? draft.hodiny.delete(c) : draft.hodiny.add(c); renderEditor(); break; }
+    case 'allLes': syncDraft(); draft.hodiny = draft.hodiny.size === data.rozvrh.length ? new Set() : new Set(allLessons()); renderEditor(); break;
+    case 'ex': syncDraft(); draft.navyse = Math.max(0, Math.min(10, draft.navyse + +b.dataset.v)); renderEditor(); break;
     case 'clear': { const d0 = draft.ds; closeSheet(); await commit([{ t: 'set', ds: d0, v: null }], `${d0}: zmazaný záznam`); break; }
     case 'save': {
-      const pozn = $('#pozn').value.trim(), d0 = draft.ds;
+      syncDraft();
+      const pozn = draft.pozn.trim(), d0 = draft.ds;
       const v = { stav: draft.stav };
       if (draft.stav === 'oducene') { v.hodiny = [...draft.hodiny].sort((p, q) => p - q); if (draft.navyse) v.navyse = draft.navyse; }
+      if (draft.stav === 'oducene' || draft.stav === 'odpadlo') { if (draft.prichod) v.prichod = draft.prichod; if (draft.odchod) v.odchod = draft.odchod; }
       if (pozn) v.pozn = pozn;
       const h = v.hodiny ? v.hodiny.length + (v.navyse || 0) : 0;
       const wasTaught = info(d0).st;
