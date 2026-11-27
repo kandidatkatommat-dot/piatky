@@ -1,20 +1,61 @@
 {
   "ucitel": "M. C.",
   "skolskyRok": "2026/2027",
-  "zaciatok": "2026-09-04",
+  "zaciatok": "2026-11-06",
   "koniec": "2027-06-25",
   "ucebna": "807",
   "rozvrh": [
-    { "c": 2, "od": "07:50", "do": "08:35", "trieda": "II.AI – 2. skupina", "predmet": "Cvičenia z operačných systémov" },
-    { "c": 3, "od": "08:40", "do": "09:25", "trieda": "IV.AT – 2. skupina", "predmet": "Programovanie IT" },
-    { "c": 4, "od": "09:30", "do": "10:15", "trieda": "IV.AT – 2. skupina", "predmet": "Programovanie IT" },
-    { "c": 5, "od": "10:30", "do": "11:15", "trieda": "IV.AT – 2. skupina", "predmet": "Programovanie IT" },
-    { "c": 6, "od": "11:20", "do": "12:05", "trieda": "IV.AT – 2. skupina", "predmet": "Odborná prax" },
-    { "c": 7, "od": "12:10", "do": "12:55", "trieda": "IV.AT – 2. skupina", "predmet": "Odborná prax" },
-    { "c": 8, "od": "13:25", "do": "14:10", "trieda": "IV.AT – 2. skupina", "predmet": "Odborná prax" }
+    {
+      "c": 2,
+      "od": "07:50",
+      "do": "08:35",
+      "trieda": "II.AI – 2. skupina",
+      "predmet": "Cvičenia z operačných systémov"
+    },
+    {
+      "c": 3,
+      "od": "08:40",
+      "do": "09:25",
+      "trieda": "IV.AT – 2. skupina",
+      "predmet": "Programovanie IT"
+    },
+    {
+      "c": 4,
+      "od": "09:30",
+      "do": "10:15",
+      "trieda": "IV.AT – 2. skupina",
+      "predmet": "Programovanie IT"
+    },
+    {
+      "c": 5,
+      "od": "10:30",
+      "do": "11:15",
+      "trieda": "IV.AT – 2. skupina",
+      "predmet": "Programovanie IT"
+    },
+    {
+      "c": 6,
+      "od": "11:20",
+      "do": "12:05",
+      "trieda": "IV.AT – 2. skupina",
+      "predmet": "Odborná prax"
+    },
+    {
+      "c": 7,
+      "od": "12:10",
+      "do": "12:55",
+      "trieda": "IV.AT – 2. skupina",
+      "predmet": "Odborná prax"
+    },
+    {
+      "c": 8,
+      "od": "13:25",
+      "do": "14:10",
+      "trieda": "IV.AT – 2. skupina",
+      "predmet": "Odborná prax"
+    }
   ],
   "volno": {
-    "2026-10-30": "Jesenné prázdniny",
     "2026-12-25": "1. sviatok vianočný · vianočné prázdniny",
     "2027-01-01": "Deň vzniku SR · vianočné prázdniny",
     "2027-03-26": "Veľký piatok · veľkonočné prázdniny"
