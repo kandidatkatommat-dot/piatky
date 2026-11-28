@@ -473,10 +473,10 @@ const QS = new URLSearchParams(location.search);
 const XM = (() => {
   if (QS.has('vianoce')) return QS.get('vianoce') !== '0';
   if (store.get('piatky-xmas') === 'off') return false;
-  const d = new Date(), m = d.getMonth() + 1;
-  return m === 12 || (m === 1 && d.getDate() <= 6);
+  return inSeasonDate();
 })();
-const inSeason = () => { const d = new Date(), m = d.getMonth() + 1; return m === 12 || (m === 1 && d.getDate() <= 6) || QS.has('vianoce'); };
+function inSeasonDate() { const d = new Date(), m = d.getMonth() + 1, day = d.getDate(); return (m === 11 && day >= 28) || m === 12 || (m === 1 && day <= 6); }
+const inSeason = () => inSeasonDate() || QS.has('vianoce');
 function accFor(d = new Date()) {
   const m = d.getMonth() + 1;
   if (XM || m === 12) return 'santa';
