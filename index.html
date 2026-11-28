@@ -360,7 +360,8 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 #mountains{position:fixed;left:0;right:0;bottom:0;height:230px;z-index:0;pointer-events:none}
 #mountains svg{width:100%;height:100%;display:block}
 .wrap{z-index:1}
-#garland{display:none;position:absolute;left:0;right:0;top:0;height:64px;pointer-events:none}
+#garland{display:none;position:absolute;left:50%;width:100vw;margin-left:-50vw;top:0;height:64px;pointer-events:none;overflow:hidden}
+#garland svg{display:block;margin:0 auto}
 .xmas #garland{display:block}
 .xmas .wrap{padding-top:calc(52px + env(safe-area-inset-top))}
 .xmas .card:not(.flush)::before,.xmas .tabbar::before,.xmas .mtg::before{content:"";position:absolute;left:14px;right:14px;top:-10px;height:18px;background:var(--snow);pointer-events:none;
@@ -1242,20 +1243,23 @@ function buildScene() {
   for (let i = 0; i < 6; i++) { const s = 12 + rnd(i, 7) * 10, d = 16 + rnd(i, 8) * 10; sn += `<svg width="${s.toFixed(0)}" height="${s.toFixed(0)}" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" style="left:${(rnd(i, 9) * 92).toFixed(1)}%;opacity:${(.45 + rnd(i, 10) * .4).toFixed(2)};animation-duration:${d.toFixed(1)}s;animation-delay:-${(rnd(i, 11) * d).toFixed(1)}s"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5M3.3 7l.9 3.4M3.3 7l3.4-.9M20.7 17l-.9-3.4M20.7 17l-3.4.9M3.3 17l3.4.9M3.3 17l.9-3.4M20.7 7l-3.4-.9M20.7 7l-.9 3.4"/></svg>`; }
   $('#snow').innerHTML = sn;
   const trees = [[22, 206], [58, 200], [96, 198], [262, 200], [300, 198], [342, 200], [374, 204]].map(([x, y], i) => `<g transform="translate(${x} ${y}) scale(${(.8 + rnd(i, 12) * .6).toFixed(2)})"><path d="M0 -30 L10 -12 H5 L13 0 H-13 L-5 -12 H-10 Z" style="fill:var(--tree)"/><path d="M0 -30 L4.5 -22 L-4.5 -22 Z" style="fill:var(--cap)"/></g>`).join('');
-  $('#mountains').innerHTML = `<svg viewBox="0 0 390 230" preserveAspectRatio="xMidYMax slice">
-    <path d="M0 110 L40 82 L70 98 L112 40 L142 74 L172 60 L212 16 L252 70 L286 50 L322 84 L356 52 L390 74 L390 230 L0 230 Z" style="fill:var(--mt1)"/>
-    <path d="M112 40 L99 56 L105 54 L111 61 L117 53 L125 58 Z M212 16 L197 34 L204 31 L211 39 L218 30 L227 36 Z M356 52 L345 65 L351 63 L356 69 L361 62 L368 65 Z M40 82 L32 90 L38 89 L42 93 L47 88 Z" style="fill:var(--cap)"/>
-    <path d="M0 146 L46 110 L86 134 L138 90 L184 128 L232 98 L278 132 L324 102 L362 130 L390 118 L390 230 L0 230 Z" style="fill:var(--mt2)"/>
+  const tile = `<path d="M0 110 L40 82 L70 98 L112 40 L142 74 L172 60 L212 16 L252 70 L286 50 L322 84 L356 66 L390 110 L390 230 L0 230 Z" style="fill:var(--mt1)"/>
+    <path d="M112 40 L99 56 L105 54 L111 61 L117 53 L125 58 Z M212 16 L197 34 L204 31 L211 39 L218 30 L227 36 Z M40 82 L32 90 L38 89 L42 93 L47 88 Z" style="fill:var(--cap)"/>
+    <path d="M0 146 L46 110 L86 134 L138 90 L184 128 L232 98 L278 132 L324 102 L362 130 L390 146 L390 230 L0 230 Z" style="fill:var(--mt2)"/>
     <path d="M138 90 L124 106 L131 104 L138 112 L145 103 L153 108 Z M232 98 L219 113 L226 111 L232 118 L239 110 L246 114 Z M324 102 L312 116 L318 114 L324 121 L330 113 L337 117 Z M46 110 L36 121 L42 119 L47 125 L52 118 L58 121 Z" style="fill:var(--cap)"/>
-    <path d="M0 176 Q 100 148 200 170 T 390 164 L390 230 L0 230 Z" style="fill:var(--mt3)"/>
-    <g transform="translate(0 -30)">${trees}</g></svg>`;
+    <path d="M0 176 Q 100 150 200 168 T 390 176 L390 230 L0 230 Z" style="fill:var(--mt3)"/>
+    <g transform="translate(0 -30)">${trees}</g>`;
+  const mt = Math.max(1, Math.ceil(Math.max(screen.width, innerWidth) / 390));
+  $('#mountains').innerHTML = `<svg viewBox="0 0 ${mt * 390} 230" preserveAspectRatio="xMidYMax slice">${Array.from({ length: mt }, (_, k) => `<g transform="translate(${k * 390} 0)">${tile}</g>`).join('')}</svg>`;
   const cols = ['#E8B53C', '#C8323F', '#2E8B57', '#3A7BD5'];
-  let b = '';
-  for (let j = 0; j < 14; j++) {
-    const x = 14 + j * 30, y = 20 + Math.sin(j * 1.1) * 5 + 8, c = cols[j % 4];
-    b += `<g class="twk" style="animation-delay:-${(j * .37).toFixed(2)}s"><rect x="${x - 3}" y="${y}" width="6" height="5" rx="1.5" style="fill:var(--wire)"/><ellipse cx="${x}" cy="${y + 10}" rx="6" ry="8.5" fill="${c}" style="filter:drop-shadow(0 0 6px ${c})"/><ellipse cx="${x - 2}" cy="${y + 7}" rx="1.6" ry="2.6" fill="#fff" opacity=".75"/></g>`;
+  const gt = Math.max(1, Math.ceil(Math.max(screen.width, innerWidth) / 420)) + 1;
+  let wire = 'M0 10', b = '';
+  for (let k = 0; k < gt * 4; k++) wire += ` Q ${k * 105 + 52.5} 34 ${(k + 1) * 105} 10`;
+  for (let j = 0; j < gt * 14; j++) {
+    const x = 14 + j * 30, t = (x % 105) / 105, y = 10 + 48 * t * (1 - t), c = cols[j % 4];
+    b += `<g class="twk" style="animation-delay:-${((j * .37) % 2.4).toFixed(2)}s"><rect x="${x - 3}" y="${(y - 1).toFixed(1)}" width="6" height="5" rx="1.5" style="fill:var(--wire)"/><ellipse cx="${x}" cy="${(y + 9).toFixed(1)}" rx="6" ry="8.5" fill="${c}" style="filter:drop-shadow(0 0 6px ${c})"/><ellipse cx="${x - 2}" cy="${(y + 6).toFixed(1)}" rx="1.6" ry="2.6" fill="#fff" opacity=".75"/></g>`;
   }
-  $('#garland').innerHTML = `<svg width="100%" height="64" viewBox="0 0 420 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-10 8 Q 30 44 70 20 T 150 20 T 230 20 T 310 20 T 390 20 T 440 12" fill="none" style="stroke:var(--wire)" stroke-width="2"/>${b}</svg>`;
+  $('#garland').innerHTML = `<svg width="${gt * 420}" height="64" viewBox="0 0 ${gt * 420} 64" aria-hidden="true"><path d="${wire}" fill="none" style="stroke:var(--wire)" stroke-width="2"/>${b}</svg>`;
 }
 async function boot() {
   buildScene();
