@@ -45,6 +45,23 @@
   --vac:#FFB547; --vac2:#6B4E1E; --sick:#FF6B66; --cancel:#8E94A0; --hol:#9B87F5; --todo:#4A4842;
   --bar:rgba(30,30,27,.88); --scrim:rgba(0,0,0,.6); --sh:none; color-scheme:dark;
 }
+:root{
+  --pine:#2F6B4F; --berry:#C8323F; --gold:#FFD25E; --snow:#FFFFFF; --wire:#3A4A3F; --stamp:#2F5BA8;
+  --mt1:#DCE3EB; --mt2:#C9D4DF; --mt3:#F4F7FA; --cap:#FFFFFF; --tree:#AFC1D2;
+  --tg-sky:linear-gradient(180deg,#BFE0F5,#E7F3FB); --tg-border:#C9DDEC; --tg-stars:0; --tg-x:4px; --tg-knob:radial-gradient(circle at 40% 35%,#FFE9A0,#FFC93C); --tg-glow:0 0 14px rgba(255,201,60,.8); --tg-cut:40px; --tg-fly:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --pine:#2F8A5E; --berry:#E0485A; --snow:#DDE6F0; --wire:#2A3445; --stamp:#86A9EC;
+    --mt1:#161F30; --mt2:#121A28; --mt3:#1B2536; --cap:#C9D6E4; --tree:#0E1521;
+    --tg-sky:linear-gradient(180deg,#0B1220,#1A2540); --tg-border:#2A3550; --tg-stars:1; --tg-x:48px; --tg-knob:#F4E7C3; --tg-glow:0 0 12px rgba(244,231,195,.55); --tg-cut:12px; --tg-fly:44px;
+  }
+}
+:root[data-theme="dark"]{
+  --pine:#2F8A5E; --berry:#E0485A; --snow:#DDE6F0; --wire:#2A3445; --stamp:#86A9EC;
+  --mt1:#161F30; --mt2:#121A28; --mt3:#1B2536; --cap:#C9D6E4; --tree:#0E1521;
+  --tg-sky:linear-gradient(180deg,#0B1220,#1A2540); --tg-border:#2A3550; --tg-stars:1; --tg-x:48px; --tg-knob:#F4E7C3; --tg-glow:0 0 12px rgba(244,231,195,.55); --tg-cut:12px; --tg-fly:44px;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:hidden;transition:background .3s}
@@ -93,7 +110,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 /* ring */
 .ring{display:block;transform:rotate(-90deg);overflow:visible}
 .ring circle{fill:none;stroke-linecap:round;transition:stroke .3s,opacity .3s}
-.ring.anim circle{animation:draw .55s cubic-bezier(.2,.8,.2,1) both}
+.ring.anim circle.a{animation:draw .55s cubic-bezier(.2,.8,.2,1) both}
 @keyframes draw{from{stroke-dasharray:0 999}}
 
 /* today hero */
@@ -267,30 +284,144 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 @media(max-width:370px){.top h1{font-size:36px}.big .v{font-size:92px}.tabbar button{width:76px}.bigring{width:210px;height:210px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 
+.card{position:relative}
+
+/* Mucha */
+.mucha{display:block;overflow:visible}
+.mw{transform-box:fill-box;transform-origin:50% 100%;animation:wrest 3.6s linear infinite}
+.flying .mw{animation:wbuzz .07s linear infinite}
+@keyframes wrest{0%,80%,100%{transform:scaleY(1)}83%,89%{transform:scaleY(.25)}86%,92%{transform:scaleY(1)}}
+@keyframes wbuzz{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.2)}}
+
+/* theme toggle */
+.mtg{position:relative;width:88px;height:44px;border-radius:22px;flex:none;border:1px solid var(--tg-border);background:var(--tg-sky);box-shadow:inset 0 1px 3px rgba(0,0,0,.15);transition:border-color .6s}
+.mtg-sky{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mtg-stars{opacity:var(--tg-stars);transition:opacity .6s}
+.mtg-cloud{opacity:calc(1 - var(--tg-stars));transition:opacity .6s,transform .6s}
+.mtg-knob{position:absolute;top:4px;left:var(--tg-x);width:34px;height:34px;border-radius:17px;overflow:hidden;background:var(--tg-knob);box-shadow:var(--tg-glow);transition:left .6s cubic-bezier(.5,.1,.3,1),box-shadow .6s}
+.mtg-cut{position:absolute;width:28px;height:28px;border-radius:14px;top:-4px;left:var(--tg-cut);background:#142038;transition:left .6s cubic-bezier(.5,.1,.3,1)}
+.mtg-fly{position:absolute;left:9px;top:3px;width:24px;transform:translateX(var(--tg-fly));transform-origin:50% 60%;pointer-events:none}
+.mtg-fly.goN{animation:toNight 1.1s cubic-bezier(.45,.05,.35,1)}
+.mtg-fly.goD{animation:toDay 1.1s cubic-bezier(.45,.05,.35,1)}
+.mtg-trail{fill:none;stroke:var(--faint);stroke-width:1;stroke-linecap:round;stroke-dasharray:2 3.4;opacity:0}
+.mtg-trail.show{animation:trail 1.1s ease-out}
+@keyframes toNight{0%{transform:translate(0,0) rotate(0)}18%{transform:translate(6px,-16px) rotate(-18deg)}40%{transform:translate(26px,-26px) rotate(8deg)}58%{transform:translate(44px,-14px) rotate(30deg)}70%{transform:translate(36px,-4px) rotate(160deg)}82%{transform:translate(30px,-14px) rotate(300deg)}92%{transform:translate(44px,-6px) rotate(350deg)}100%{transform:translate(44px,0) rotate(360deg)}}
+@keyframes toDay{0%{transform:translate(44px,0) rotate(0)}18%{transform:translate(38px,-16px) rotate(18deg)}40%{transform:translate(18px,-26px) rotate(-8deg)}58%{transform:translate(0,-14px) rotate(-30deg)}70%{transform:translate(8px,-4px) rotate(-160deg)}82%{transform:translate(14px,-14px) rotate(-300deg)}92%{transform:translate(0,-6px) rotate(-350deg)}100%{transform:translate(0,0) rotate(-360deg)}}
+@keyframes trail{0%{stroke-dashoffset:60;opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes twk{0%,100%{opacity:1}50%{opacity:.3}}
+.twk{animation:twk 2.4s ease-in-out infinite}
+
+/* freshness + pending */
+.fresh{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);margin:-10px 4px 14px}
+.fresh i{width:7px;height:7px;border-radius:4px;background:var(--faint)}
+.fresh i.live{background:var(--ok);animation:pulse 2s infinite}
+.pend{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 10px;border-radius:20px;margin-bottom:16px;background:color-mix(in srgb,var(--vac) 12%,var(--card));border:1.5px dashed color-mix(in srgb,var(--vac) 55%,transparent);animation:fade .4s}
+.pend .pm{width:52px;flex:none;animation:bob 2.2s ease-in-out infinite}
+.pend .pt{flex:1;min-width:0}
+.pend b{display:block;font-size:15px}
+.pend small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+
+/* stamp */
+.stamp{position:absolute;bottom:16px;right:16px;transform:rotate(-11deg);color:var(--stamp);border:2.5px solid currentColor;border-radius:10px;padding:6px 10px 5px;text-align:center;line-height:1;opacity:.9;box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 3.5px currentColor;font-family:"Bricolage Grotesque",Inter,sans-serif;pointer-events:none}
+.stamp b{display:block;font-size:15px;letter-spacing:.16em;font-weight:800}
+.stamp span{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;margin-top:3px}
+.stamp.new{animation:stampIn .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes stampIn{0%{transform:rotate(-11deg) scale(2.4);opacity:0}100%{transform:rotate(-11deg) scale(1);opacity:.9}}
+.mst{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--stamp);border:1.5px solid currentColor;border-radius:5px;padding:1px 4px;transform:rotate(-6deg);display:inline-block}
+.unlock{margin-top:14px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+/* Mucha states */
+.mstate{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:30px 20px}
+.mstate b{font-size:16px}
+.mstate small{color:var(--muted);font-size:13.5px}
+.mstate .btn{margin-top:8px}
+.mload{display:flex;flex-direction:column;align-items:center;gap:14px;padding:90px 0;color:var(--muted);font-size:14px}
+.mload .orb{width:120px;height:80px;position:relative}
+.mload .orb>div{position:absolute;left:46px;top:28px;width:30px;animation:orbit 1.8s linear infinite}
+@keyframes orbit{0%{transform:rotate(0) translateX(34px) rotate(0)}100%{transform:rotate(360deg) translateX(34px) rotate(-360deg)}}
+.upside{transform:rotate(180deg);width:64px}
+.upside .legs{animation:wiggle .4s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes wiggle{to{transform:rotate(8deg)}}
+.zzz{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;color:var(--faint);font-size:14px;animation:zz 2.4s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,4px)}50%{opacity:1}100%{opacity:0;transform:translate(10px,-12px)}}
+
+/* Christmas */
+#scene{display:none}
+.xmas #scene{display:block}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#snow span{position:absolute;top:-20px;border-radius:50%;background:var(--snow-flake,#C9D5E2);animation:fall linear infinite}
+:root[data-theme="dark"] #snow span{background:#FFFFFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #snow span{background:#FFFFFF}}
+#snow svg{position:absolute;top:-30px;animation:fall linear infinite;stroke:#B9C8D8}
+:root[data-theme="dark"] #snow svg{stroke:#FFFFFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #snow svg{stroke:#FFFFFF}}
+@keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0)}100%{transform:translate3d(28px,105vh,0) rotate(220deg)}}
+#mountains{position:fixed;left:0;right:0;bottom:0;height:230px;z-index:0;pointer-events:none}
+#mountains svg{width:100%;height:100%;display:block}
+.wrap{z-index:1}
+#garland{display:none;position:absolute;left:0;right:0;top:0;height:64px;pointer-events:none}
+.xmas #garland{display:block}
+.xmas .wrap{padding-top:calc(52px + env(safe-area-inset-top))}
+.xmas .card:not(.flush)::before,.xmas .tabbar::before,.xmas .mtg::before{content:"";position:absolute;left:14px;right:14px;top:-10px;height:18px;background:var(--snow);pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 18' preserveAspectRatio='none'><path d='M0 18 Q4 8 18 8 Q30 1 52 6 Q74 0 98 6 Q118 2 140 7 Q164 0 188 6 Q210 2 232 7 Q256 0 280 6 Q300 4 312 9 Q320 10 320 18Z'/></svg>") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 18' preserveAspectRatio='none'><path d='M0 18 Q4 8 18 8 Q30 1 52 6 Q74 0 98 6 Q118 2 140 7 Q164 0 188 6 Q210 2 232 7 Q256 0 280 6 Q300 4 312 9 Q320 10 320 18Z'/></svg>") center/100% 100% no-repeat}
+.xmas .tabbar::before{left:18px;right:18px;top:-8px;height:14px}
+.xmas .mtg::before{left:22px;right:22px;top:-7px;height:11px;z-index:1}
+.xmas .milestone.xm{background:var(--pine);color:#F4F1E8;position:relative;overflow:hidden}
+.xmas .milestone.xm small{color:#CFE0D6}
+.xmas .milestone.xm .btn{background:#F4F1E8;color:#1F4D3A}
+.tree{animation:sway 6s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.star-badge{display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--gold) 28%,var(--card))}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
+
 #print{display:none}
 @media print{
-  body{background:#fff;color:#000;font-size:11pt}
-  .wrap,.tabbar,.toast,.sheet,.scrim,canvas{display:none!important}
-  #print{display:block;padding:8mm}
-  #print h1{font-size:18pt;margin:0 0 4pt}
-  #print .meta{color:#444;margin-bottom:10pt}
-  #print table{width:100%;border-collapse:collapse;margin:10pt 0}
-  #print th,#print td{border:1px solid #999;padding:4pt 6pt;text-align:left}
-  #print th{background:#eee}
-  #print td.n{text-align:right}
-  #print .sig{display:flex;gap:40pt;margin-top:44pt}
-  #print .sig div{flex:1;border-top:1px solid #000;padding-top:4pt;font-size:9pt;color:#333}
+  @page{size:A4;margin:14mm}
+  body{background:#fff;color:#111;font:10pt/1.4 Inter,Arial,sans-serif}
+  .wrap,.tabbar,.toast,.sheet,.scrim,canvas,#scene,#garland{display:none!important}
+  #print{display:block}
+  .doc header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2pt solid #111;padding-bottom:8pt;margin-bottom:12pt}
+  .doc .k{font-size:8.5pt;letter-spacing:.14em;font-weight:700;color:#555}
+  .doc h1{font:800 22pt "Bricolage Grotesque",Inter,sans-serif;margin:2pt 0 0;text-transform:capitalize;letter-spacing:-.02em}
+  .doc .brand{display:flex;align-items:center;gap:6pt;font-weight:700;font-size:10pt;color:#333}
+  .doc .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:6pt 14pt;margin-bottom:14pt}
+  .doc .meta div{border-bottom:.6pt solid #bbb;padding-bottom:3pt}
+  .doc .meta span{display:block;font-size:7.5pt;color:#666;letter-spacing:.06em;text-transform:uppercase}
+  .doc .meta b{font-size:10.5pt}
+  .doc table{width:100%;border-collapse:collapse}
+  .doc th{font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:#555;text-align:left;border-bottom:1pt solid #111;padding:4pt 5pt}
+  .doc td{padding:5pt;border-bottom:.5pt solid #ccc;vertical-align:top}
+  .doc td.n,.doc th.n{text-align:right}
+  .doc tr.off td{color:#777}
+  .doc tfoot td{border-top:1.2pt solid #111;border-bottom:0;font-weight:800}
+  .doc .sum{display:grid;grid-template-columns:repeat(6,1fr);gap:6pt;margin:14pt 0}
+  .doc .sum div{border:.8pt solid #999;border-radius:4pt;padding:6pt}
+  .doc .sum b{display:block;font:800 16pt "Bricolage Grotesque",Inter,sans-serif}
+  .doc .sum span{font-size:7.5pt;color:#555}
+  .doc .sum .hl{border:1.6pt solid #111}
+  .doc .subj{width:55%;margin-bottom:6pt}
+  .doc .sig{display:grid;grid-template-columns:1fr 1fr;gap:30pt;margin-top:34pt}
+  .doc .sig div{border-top:.8pt solid #111;padding-top:4pt;font-size:8.5pt;color:#333}
+  .doc .sig b{display:block;font-size:9pt;color:#111}
+  .doc footer{margin-top:20pt;font-size:7.5pt;color:#888;display:flex;justify-content:space-between}
+  .doc .stampP{display:inline-block;border:1.6pt solid #2F5BA8;color:#2F5BA8;border-radius:5pt;padding:2pt 7pt;font-weight:800;letter-spacing:.12em;transform:rotate(-5deg)}
 }
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="scene" aria-hidden="true"><div id="snow"></div><div id="mountains"></div></div>
 <div class="wrap">
+  <div id="garland" aria-hidden="true"></div>
   <div class="top">
     <div class="tt"><div class="eyebrow" id="eyebrow">&nbsp;</div><h1 class="d" id="title">Piatky</h1></div>
-    <div id="topActions" style="display:flex;gap:8px"></div>
+    <div id="topActions" style="display:flex;gap:8px;align-items:center"></div>
   </div>
-  <main id="main"><div class="sk"></div></main>
+  <div id="fresh"></div>
+  <div id="pending"></div>
+  <main id="main"></main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Hlavná navigácia"></nav>
 <div class="scrim" id="scrim"></div>
@@ -335,6 +466,61 @@ const nowHM = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d
 const mins = hm => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
 const dur = (a, b) => { if (!a || !b) return ''; const x = mins(b) - mins(a); return x > 0 ? `${Math.floor(x / 60)} h ${pad(x % 60)} min` : ''; };
 const times = e => (e?.prichod || e?.odchod) ? `${e.prichod || '?'} – ${e.odchod || '?'}` : '';
+const REDUCED = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sezóna & Mucha ---------- */
+const QS = new URLSearchParams(location.search);
+const XM = (() => {
+  if (QS.has('vianoce')) return QS.get('vianoce') !== '0';
+  if (store.get('piatky-xmas') === 'off') return false;
+  const d = new Date(), m = d.getMonth() + 1;
+  return m === 12 || (m === 1 && d.getDate() <= 6);
+})();
+const inSeason = () => { const d = new Date(), m = d.getMonth() + 1; return m === 12 || (m === 1 && d.getDate() <= 6) || QS.has('vianoce'); };
+function accFor(d = new Date()) {
+  const m = d.getMonth() + 1;
+  if (XM || m === 12) return 'santa';
+  if (m <= 2) return 'scarf';
+  if (m <= 5) return 'flower';
+  if (m <= 8) return 'shades';
+  if (m <= 10) return 'leaf';
+  return 'beanie';
+}
+const ACC = {
+  santa: '<path d="M3.4 -7.8 L8.6 -7.8 L4.6 -13.6 Z" fill="#C8323F"/><rect x="3" y="-8.6" width="6.2" height="1.6" rx=".8" fill="#fff"/><circle cx="4.4" cy="-13.8" r="1.2" fill="#fff"/>',
+  beanie: '<path d="M2.5 -7.2 a3.3 3.6 0 0 1 6.4 0 Z" fill="#3A7BD5"/><rect x="2.3" y="-8" width="6.8" height="1.6" rx=".8" fill="#8DB8F0"/><circle cx="5.7" cy="-11.4" r="1.2" fill="#8DB8F0"/>',
+  scarf: '<path d="M2.3 -3.4 q3.2 2 5.8 -.3 l.4 1.8 q-3.2 2.1 -6.4 .3 Z" fill="#C8323F"/><path d="M3.2 -1.9 l-.9 3.8 l1.7 .2 l.5 -3.6 Z" fill="#C8323F"/><path d="M4.2 -2.9 v1.6 M6.3 -3.3 v1.6" stroke="#fff" stroke-width=".6"/>',
+  flower: '<g transform="translate(4.8 -9.6)"><circle cy="-1.6" r="1.1" fill="#F49AC1"/><circle cx="1.5" cy="-.5" r="1.1" fill="#F49AC1"/><circle cx=".9" cy="1.3" r="1.1" fill="#F49AC1"/><circle cx="-.9" cy="1.3" r="1.1" fill="#F49AC1"/><circle cx="-1.5" cy="-.5" r="1.1" fill="#F49AC1"/><circle r=".8" fill="#FFD25E"/></g>',
+  leaf: '<path d="M4 -8.2 q1.5 -4 5.2 -3.6 q-.6 3.8 -5.2 3.6 Z" fill="#E07A2E"/><path d="M4 -8.2 l3.6 -2.6" stroke="#A9521A" stroke-width=".5"/>',
+  shades: '',
+};
+const CARRY = {
+  letter: '<g transform="translate(-1.5 1.2)"><rect x="-4.5" y="0" width="9" height="6" rx=".9" fill="#fff" stroke="#B9B3A6" stroke-width=".5"/><path d="M-4.5 .2 l4.5 3.2 l4.5 -3.2" fill="none" stroke="#B9B3A6" stroke-width=".5"/></g>',
+  gift: '<g transform="translate(-1.5 1.2)"><rect x="-4.2" y="0" width="8.4" height="6.2" rx=".8" fill="#C8323F"/><path d="M0 0 v6.2 M-4.2 3 h8.4" stroke="#FFD25E" stroke-width="1"/><path d="M0 0 c-1.6 -2 -3.4 -1 -1.8 .2 M0 0 c1.6 -2 3.4 -1 1.8 .2" fill="none" stroke="#FFD25E" stroke-width=".8"/></g>',
+};
+function mucha(opt = {}) {
+  const acc = opt.acc ?? accFor(), s = opt.size || 24;
+  const eye = acc === 'shades'
+    ? '<rect x="4.4" y="-7.4" width="4.8" height="2.9" rx="1.3" fill="#111"/><path d="M4.4 -6.3 h-1.2" stroke="#111" stroke-width=".6"/><path d="M5.4 -6.9 l1.2 0" stroke="#fff" stroke-width=".4" opacity=".7"/>'
+    : opt.sleep ? '<path d="M6 -5.6 q1 .9 2 0" stroke="#B3263E" stroke-width=".7" fill="none"/>'
+    : '<circle cx="7" cy="-5.8" r="1.8" fill="#B3263E"/><circle cx="7.5" cy="-6.3" r=".55" fill="#fff"/>';
+  return `<svg class="mucha ${opt.cls || ''}" viewBox="-12 -18 24 26" width="${s}" height="${(s * 26 / 24).toFixed(1)}" ${opt.label ? `role="img" aria-label="${opt.label}"` : 'aria-hidden="true"'}>
+    <ellipse class="mw" cx="-3" cy="-8.5" rx="4.6" ry="3" fill="#DCEBF7" stroke="#A9C3D8" stroke-width=".4" opacity=".9" transform="rotate(-28 -3 -8.5)"/>
+    <ellipse class="mw" cx="2" cy="-9" rx="4.6" ry="3" fill="#E8F2FA" stroke="#A9C3D8" stroke-width=".4" opacity=".9" transform="rotate(18 2 -9)"/>
+    <path class="legs" d="M-3 -1 l-1.6 3 M0 -.6 l0 3 M3 -1 l1.6 3" stroke="#2A2A2E" stroke-width=".8" stroke-linecap="round"/>
+    <ellipse cy="-3.6" rx="5.4" ry="3.6" fill="#2A2A2E"/><path d="M-2.6 -6 v4.4 M.2 -6.8 v5.4" stroke="#4B4B52" stroke-width=".9"/>
+    <circle cx="5.6" cy="-5.2" r="3.2" fill="#2A2A2E"/>${eye}${ACC[acc] || ''}${opt.carry ? CARRY[opt.carry] : ''}</svg>`;
+}
+function rel(s) {
+  if (!s) return null;
+  const t = new Date(s), now = new Date(), sec = (now - t) / 1000, hm = `${pad(t.getHours())}:${pad(t.getMinutes())}`;
+  if (sec < 60) return 'práve teraz';
+  if (sec < 3600) return `pred ${Math.floor(sec / 60)} min`;
+  if (t.toDateString() === now.toDateString()) return `dnes o ${hm}`;
+  const y = new Date(now); y.setDate(now.getDate() - 1);
+  if (t.toDateString() === y.toDateString()) return `včera o ${hm}`;
+  return `${t.getDate()}. ${t.getMonth() + 1}. o ${hm}`;
+}
 
 const I = {
   ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -343,6 +529,7 @@ const I = {
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>',
   x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
   warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><circle cx="12" cy="16.3" r=".6" fill="currentColor"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
@@ -370,7 +557,7 @@ const ST = {
 let data = null, fridays = [], month = null;
 let tab = BOSS ? 'mesiac' : 'dnes';
 let token = store.get('piatky-token');
-let draft = null, bulkArmed = false, animRing = true;
+let draft = null, bulkArmed = false, animRing = true, stampNew = null;
 
 /* ---------- data ---------- */
 async function gh(path, opt = {}) {
@@ -431,12 +618,35 @@ const todos = () => fridays.filter(f => f < todayIso() && info(f).st === 'nezada
 
 /* ---------- Piatkový kruh ---------- */
 // arcs: 7 × { c: color, o: opacity }, opt: { size, big, partial:{i,f}, anim, label }
+let ringId = 0;
 function ring(arcs, opt) {
-  const big = opt.big, r = big ? 100 : 14, sw = big ? 18 : 4.6, vb = big ? 240 : 36, cx = vb / 2;
-  const C = 2 * Math.PI * r, seg = C / arcs.length, g = big ? 7 : 1.15, len = seg - sw - g;
-  const arc = (c, i, l, o) => `<circle cx="${cx}" cy="${cx}" r="${r}" stroke="${c}" stroke-width="${sw}" stroke-dasharray="${l.toFixed(2)} ${(C).toFixed(2)}" stroke-dashoffset="${(-(i * seg + sw / 2 + g / 2)).toFixed(2)}"${o != null ? ` opacity="${o}"` : ''} style="animation-delay:${i * 70}ms"/>`;
+  const big = opt.big, r = big ? 100 : 14, sw = big ? 18 : 4.6, vb = big ? 240 : 36, cx = vb / 2, n = arcs.length;
+  const C = 2 * Math.PI * r, seg = C / n, g = big ? 7 : 1.15, len = seg - sw - g;
+  const off = i => (-(i * seg + sw / 2 + g / 2)).toFixed(2);
+  const lit = arcs.map(a => a.c === 'var(--ok)');
+  const col = c => XM && c === 'var(--ok)' ? 'var(--pine)' : c;
+  const arc = (c, i, l, o) => `<circle class="a" fill="none" stroke-linecap="round" cx="${cx}" cy="${cx}" r="${r}" stroke="${col(c)}" stroke-width="${sw}" stroke-dasharray="${l.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${off(i)}"${o != null ? ` opacity="${o}"` : ''} style="animation-delay:${i * 70}ms"/>`;
   let s = arcs.map((a, i) => arc(a.c, i, len, a.o)).join('');
   if (opt.partial) s += arc('var(--ok)', opt.partial.i, Math.max(0.01, len * opt.partial.f), 0.6);
+  const pt = (rad, th) => [(cx + rad * Math.cos(th)).toFixed(1), (cx + rad * Math.sin(th)).toFixed(1)];
+  if (XM && big && opt.wreath !== false) {
+    const id = 'wm' + (++ringId);
+    s += `<defs><mask id="${id}">${arcs.map((a, i) => `<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#fff" stroke-width="${sw + 8}" stroke-linecap="round" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${off(i)}"/>`).join('')}</mask></defs>
+      <g mask="url(#${id})" opacity=".7"><circle cx="${cx}" cy="${cx}" r="${r - 6}" fill="none" stroke="#4E9E72" stroke-width="5" stroke-dasharray="1.4 3.6"/><circle cx="${cx}" cy="${cx}" r="${r + 1}" fill="none" stroke="#1F5A3F" stroke-width="5" stroke-dasharray="1.2 3" stroke-dashoffset="2"/><circle cx="${cx}" cy="${cx}" r="${r + 7}" fill="none" stroke="#5BAE80" stroke-width="4" stroke-dasharray="1.2 4" stroke-dashoffset="1"/></g>`;
+    for (let i = 1; i < n; i++) {
+      const th = i * 2 * Math.PI / n, [x, y] = pt(r, th);
+      s += `<g transform="translate(${x} ${y}) rotate(${(th * 180 / Math.PI + 90).toFixed(1)})"><path d="M0 0 Q 8 -9 19 -2 Q 9 6 0 0 Z" fill="#2B6E4A" transform="rotate(-40)"/><path d="M0 0 Q 8 -9 19 -2 Q 9 6 0 0 Z" fill="#3A8A5E" transform="rotate(200)"/><circle cx="-2" cy="-3" r="4.2" fill="var(--berry)"/><circle cx="4" cy="1" r="3.6" fill="#B3263E"/><circle cx="-3" cy="3" r="3.2" fill="#D9434F"/><circle cx="-3.4" cy="-4.4" r="1.1" fill="#fff" opacity=".7"/></g>`;
+    }
+    s += `<g transform="translate(${cx + r} ${cx}) rotate(90)"><path d="M0 0 C -10 -14 -34 -16 -30 -2 C -28 8 -10 6 0 0 Z" fill="#C8323F"/><path d="M0 0 C 10 -14 34 -16 30 -2 C 28 8 10 6 0 0 Z" fill="#C8323F"/><path d="M0 0 C -6 -8 -20 -10 -20 -3 M0 0 C 6 -8 20 -10 20 -3" fill="none" stroke="#9E1F33" stroke-width="2"/><path d="M-3 2 L-14 26 L-8 23 L-6 30 L2 4 Z" fill="#B3263E"/><path d="M3 2 L14 26 L8 23 L6 30 L-2 4 Z" fill="#C8323F"/><ellipse rx="6" ry="5" fill="#9E1F33"/></g>`;
+    lit.forEach((on, i) => {
+      if (!on) return;
+      const [x, y] = pt(r, (i + .5) * 2 * Math.PI / n);
+      s += `<g class="twk" style="animation-delay:-${(i * .41).toFixed(2)}s;filter:drop-shadow(0 0 6px #FFC93C)"><circle cx="${x}" cy="${y}" r="9" fill="#FFD25E" opacity=".25"/><circle cx="${x}" cy="${y}" r="5" fill="#FFD25E"/><circle cx="${x}" cy="${y}" r="2" fill="#FFF6D6"/></g>`;
+    });
+  } else if (XM && !big && lit.some(Boolean)) {
+    const [x, y] = pt(r, 0);
+    s += `<circle cx="${x}" cy="${y}" r="2.6" fill="var(--berry)"/>`;
+  }
   return `<svg class="ring${opt.anim ? ' anim' : ''}" width="${opt.size}" height="${opt.size}" viewBox="0 0 ${vb} ${vb}" ${opt.label ? `role="img" aria-label="${esc(opt.label)}"` : 'aria-hidden="true"'}>${s}</svg>`;
 }
 function arcsFor(x) {
@@ -453,15 +663,45 @@ function arcsFor(x) {
     default: return all('var(--track)');
   }
 }
-const miniRing = (ds, size = 40) => { const x = info(ds); return ring(arcsFor(x), { size, label: `${dm(ds)} ${ST[x.st].label}` }); };
+const STAR = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#D4A62A" aria-hidden="true" style="filter:drop-shadow(0 0 3px rgba(212,166,42,.5))"><path d="M12 2.5l2.7 6.3 6.8.6-5.2 4.5 1.6 6.7L12 17l-5.9 3.6 1.6-6.7-5.2-4.5 6.8-.6z"/></svg>`;
+const miniRing = (ds, size = 40) => {
+  const x = info(ds);
+  if (XM && x.st === 'volno') return `<span class="star-badge" style="width:${size}px;height:${size}px;flex:none" role="img" aria-label="${dm(ds)} ${esc(x.label || 'sviatok')}">${STAR(Math.round(size * .5))}</span>`;
+  return ring(arcsFor(x), { size, label: `${dm(ds)} ${ST[x.st].label}` });
+};
 
 /* ---------- shell ---------- */
 function render() {
   if (!data) return;
-  renderTop(); renderTabbar();
+  renderTop(); renderTabbar(); renderFresh(); renderPending();
   $('#main').innerHTML = `<div class="view">${tab === 'dnes' ? viewDnes() : tab === 'mesiac' ? viewMesiac() : viewRok()}</div>`;
-  animRing = false;
+  animRing = false; stampNew = null;
 }
+function renderFresh() {
+  const r = rel(data.upravene), live = data.upravene && (Date.now() - new Date(data.upravene)) < 6 * 3600e3;
+  $('#fresh').innerHTML = `<div class="fresh"><i class="${live ? 'live' : ''}"></i>${r ? `Aktualizované ${r}` : 'Zatiaľ bez zápisov'}</div>`;
+}
+function renderPending() {
+  const q = JSON.parse(store.get(PENDING) || '[]'), n = q.length;
+  if (!n || BOSS) { $('#pending').innerHTML = ''; return; }
+  const why = !token ? 'Zariadenie ešte nie je prepojené s GitHubom.' : (store.get('piatky-err') || 'Odosiela sa…');
+  $('#pending').innerHTML = `<div class="pend" role="status">
+    <div class="pm">${mucha({ size: 52, carry: XM ? 'gift' : 'letter', cls: 'flying' })}</div>
+    <div class="pt"><b>${n} ${plural(n, 'zápis čaká', 'zápisy čakajú', 'zápisov čaká')} na odoslanie</b><small>${esc(why)}</small></div>
+    <button class="btn sm ink" data-act="${token ? 'retry' : 'connect'}">${token ? 'Odoslať' : 'Prepojiť'}</button></div>`;
+}
+function themeToggle() {
+  return `<button class="mtg${tab === 'mesiac' ? ' hide-s' : ''}" data-act="themeFly" aria-label="Prepnúť svetlý a tmavý režim">
+    <svg class="mtg-sky" viewBox="0 0 88 44" aria-hidden="true">
+      <g class="mtg-stars"><circle class="twk" cx="20" cy="12" r="1" fill="#fff"/><circle class="twk" cx="33" cy="30" r=".8" fill="#fff" style="animation-delay:-.7s"/><circle class="twk" cx="14" cy="29" r="1.1" fill="#fff" style="animation-delay:-1.4s"/><circle class="twk" cx="42" cy="11" r=".7" fill="#fff" style="animation-delay:-1.9s"/></g>
+      <path class="mtg-cloud" d="M52 30 q0 -5 5 -5 q2 -5 8 -3 q5 -1 6 4 q4 0 4 4 Z" fill="#fff" opacity=".9"/>
+      <path class="mtg-trail" d=""/>
+    </svg>
+    <span class="mtg-knob"><span class="mtg-cut"></span></span>
+    <span class="mtg-fly">${mucha({ size: 24 })}</span>
+  </button>`;
+}
+const effTheme = () => store.get('piatky-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 function renderTop() {
   const [y, mm] = month.split('-').map(Number);
   const t = todayIso();
@@ -474,7 +714,8 @@ function renderTop() {
   const ms = monthsOfYear(), i = ms.indexOf(month);
   let a = '';
   if (tab === 'mesiac') a += `<button class="ib" data-act="prev" aria-label="Predchádzajúci mesiac" ${i <= 0 ? 'disabled' : ''}>${I.left}</button><button class="ib" data-act="next" aria-label="Nasledujúci mesiac" ${i >= ms.length - 1 ? 'disabled' : ''}>${I.right}</button>`;
-  a += `<button class="ib${tab === 'mesiac' ? ' hide-s' : ''}" data-act="settings" aria-label="Nastavenia">${I.gear}</button>`;
+  a += themeToggle();
+  a += `<button class="ib${tab === 'mesiac' ? ' hide-s' : ''}" data-act="settings" aria-label="Viac – prepojenie, odkaz, história">${I.more}</button>`;
   $('#topActions').innerHTML = a;
 }
 function renderTabbar() {
@@ -496,6 +737,13 @@ function viewDnes() {
     pill = `<span class="pill"><i></i>${ST[x.st].label}</span>`;
     title = times(e) ? `${times(e)}` : 'Piatok je zapísaný';
     sub = dur(e?.prichod, e?.odchod) ? `v škole ${dur(e.prichod, e.odchod)}` : 'Pekný víkend';
+    const lastXmasFri = fridays.filter(f => f.slice(5, 7) === '12' && f.slice(8) < '24' && !data.volno[f]).at(-1);
+    if (XM && t === lastXmasFri) {
+      const nxt = fridays.find(f => f > t && !data.volno[f]);
+      pill = `<span class="pill" style="--c:#B8860B">${STAR(14)} Posledný piatok pred prázdninami</span>`;
+      title = `<span class="d" style="font-size:28px;font-weight:800">Krásne sviatky</span>`;
+      sub = [times(e), nxt ? `ďalší piatok ${longDate(nxt)}` : ''].filter(Boolean).join(' · ');
+    }
     actions = `<button class="btn" data-act="open" data-d="${t}" style="width:100%">Upraviť záznam</button>`;
   } else if (isFri && x.st === 'vskole') {
     arcs = arcsFor(x);
@@ -598,7 +846,7 @@ function viewMesiac() {
   const complete = !s.nezadane && !s.buduce && !s.vskole && list.length;
 
   let note = '';
-  if (lock) note = `<div class="note" style="--c:var(--vac)">${I.lock}<span>Uzavreté ${dm(lock)} – údaje sú finálne</span>${!BOSS ? '<button data-act="unlock">Otvoriť</button>' : ''}</div>`;
+  if (lock) note = !BOSS ? `<button class="unlock" data-act="unlock">Otvoriť mesiac na úpravy</button>` : '';
   else if (s.nezadane) note = `<div class="note" style="--c:var(--sick)">${I.warn}<span>${s.nezadane} ${plural(s.nezadane, 'piatok ešte nie je zapísaný', 'piatky ešte nie sú zapísané', 'piatkov ešte nie je zapísaných')}</span></div>`;
   else if (!complete) note = `<div class="note" style="--c:var(--muted)">${I.clock}<span>Mesiac prebieha</span></div>`;
   else if (BOSS) note = `<div class="note" style="--c:var(--ok-text)">${I.ok}<span>Mesiac je kompletne zapísaný</span></div>`;
@@ -606,13 +854,16 @@ function viewMesiac() {
   const chipDefs = [['oducene', s.taught, 'Odučené'], ['dovolenka', s.dovolenka, 'Dovolenka'], ['pn', s.pn, 'PN / OČR'], ['odpadlo', s.odpadlo, 'Odpadlo'], ['volno', s.volno, 'Sviatok']];
   const chips = chipDefs.filter(c => c[1]).map(([k, v, l]) => `<span class="chip"><span class="dot ${ST[k].dot || ''}" style="--c:${ST[k].c}"></span>${l} ${v}</span>`).join('');
 
-  const summary = `<div class="card" id="swipe">
+  const lp = lock ? parse(lock) : null;
+  const stamp = lock ? `<div class="stamp${stampNew === month ? ' new' : ''}" role="img" aria-label="Mesiac uzavretý ${dm(lock)}"><b>UZAVRETÉ</b><span>${lp.getDate()}. ${lp.getMonth() + 1}. ${lp.getFullYear()}</span></div>` : '';
+  const summary = `<div class="card" id="swipe">${stamp}
     <div class="big"><div class="v num">${s.hours}</div><div class="l"><b>${plural(s.hours, 'vyučovacia', 'vyučovacie', 'vyučovacích')}<br>${plural(s.hours, 'hodina', 'hodiny', 'hodín')}</b><small>z ${s.plannedHours} plánovaných${s.extra ? ` · ${s.extra} navyše` : ''}</small></div></div>
     ${list.length ? `<div class="mrings" style="grid-template-columns:repeat(${Math.max(list.length, 4)},minmax(0,1fr))">${list.map(ds => `<button data-act="open" data-d="${ds}" aria-label="Piatok ${longDate(ds)}">${miniRing(ds, 58)}<span class="${ds === t ? 'today' : ''}">${parse(ds).getDate()}.</span></button>`).join('')}</div>` : ''}
     ${chips ? `<div class="chips">${chips}</div>` : ''}${note}</div>`;
 
-  const milestone = complete && !lock && !BOSS ? `<div class="milestone">
-      <div style="display:flex;align-items:center;gap:12px"><div class="ic">${I.ok}</div><div><b>${MONTHS[mm - 1][0].toUpperCase() + MONTHS[mm - 1].slice(1)} je kompletný</b><small>${list.length === 1 ? 'Piatok je zapísaný' : `Všetky ${list.length} piatky sú zapísané`}</small></div></div>
+  const TREE = `<svg class="tree" width="46" height="56" viewBox="0 0 60 74" aria-hidden="true" style="flex:none"><path d="M30 8 L46 28 H39 L51 44 H42 L55 60 H5 L18 44 H9 L21 28 H14 Z" fill="#3E9A6A"/><path d="M30 8 L36 16 L24 16 Z M21 28 L26 30 L14 28 Z M18 44 L24 46 L9 44 Z" fill="#fff" opacity=".8"/><path d="M16 36 Q 30 42 42 33 M12 52 Q 30 58 48 49" fill="none" stroke="#E8B53C" stroke-width="1.4"/><rect x="26" y="60" width="8" height="8" rx="1.5" fill="#7A5A3A"/><circle class="twk" cx="22" cy="38" r="2.8" fill="#FFD25E"/><circle class="twk" cx="36" cy="35" r="2.8" fill="#FF7A7A" style="animation-delay:-.8s"/><circle class="twk" cx="30" cy="51" r="2.8" fill="#8EC5FF" style="animation-delay:-1.6s"/><circle class="twk" cx="42" cy="54" r="2.8" fill="#FFD25E" style="animation-delay:-2.1s"/><circle class="twk" cx="17" cy="54" r="2.8" fill="#FF7A7A" style="animation-delay:-.4s"/><path d="M30 0 l2 4.4 4.8.4-3.6 3.2 1.1 4.7L30 10.2l-4.3 2.5 1.1-4.7-3.6-3.2 4.8-.4z" fill="#FFD25E"/><rect x="40" y="62" width="12" height="9" rx="1.5" fill="#C8323F"/><path d="M46 62 v9 M40 66 h12" stroke="#F4D35E" stroke-width="1.6"/><rect x="8" y="64" width="10" height="7" rx="1.5" fill="#3A7BD5"/></svg>`;
+  const milestone = complete && !lock && !BOSS ? `<div class="milestone${XM ? ' xm' : ''}">
+      <div style="display:flex;align-items:center;gap:12px">${XM ? TREE : `<div class="ic">${I.ok}</div>`}<div><b>${MONTHS[mm - 1][0].toUpperCase() + MONTHS[mm - 1].slice(1)} je kompletný</b><small>${list.length === 1 ? 'Piatok je zapísaný' : `Všetky ${list.length} piatky sú zapísané`}</small></div></div>
       <button class="btn" data-act="lockShare">Uzavrieť a poslať zástupcovi</button></div>` : '';
 
   const maxS = Math.max(1, ...Object.values(s.subj));
@@ -634,7 +885,7 @@ function viewMesiac() {
       <div class="m"><div class="t">${st.label}${ds === t ? '<span class="tag">dnes</span>' : ''}</div><div class="s">${parse(ds).getDate()}. ${MGEN[parse(ds).getMonth()]} · ${esc(sub)}</div></div>
       <div class="h">${x.hours ? x.hours + ' h' : '–'}</div></button>`;
   }).join('');
-  const listCard = `<div class="sec"><span>Piatky</span></div><div class="card flush">${rows || '<div class="empty">V tomto mesiaci sa neučí.</div>'}</div>`;
+  const listCard = `<div class="sec"><span>Piatky</span></div><div class="card flush">${rows || `<div class="mstate"><div style="display:flex;align-items:flex-end;gap:2px">${mucha({ size: 56, sleep: true })}<span class="zzz">z z z</span></div><b>V tomto mesiaci sa neučí</b><small>Mucha si zatiaľ zdriemne.</small></div>`}</div>`;
 
   return `<div class="cols"><div>${summary}${milestone}</div><div>${pay}${listCard}</div></div>`;
 }
@@ -649,7 +900,7 @@ function viewRok() {
     <div class="stats3"><div><b class="num">${Y.taught}<small> / ${Y.planned}</small></b><span>piatkov</span></div><div><b class="num">${Y.dovolenka}</b><span>dovolenka</span></div><div><b class="num">${Y.pn}</b><span>PN / OČR</span></div></div></div>`;
   const rows = ms.map(m => {
     const s = stats(fridaysOf(m)), [, mm] = m.split('-').map(Number), lock = data.uzavrete[m];
-    return `<button class="yrow${m === t.slice(0, 7) ? ' cur' : ''}" data-act="month" data-m="${m}"><span class="mn">${MONTHS[mm - 1]}</span><span class="rs">${fridaysOf(m).map(ds => miniRing(ds, 32)).join('')}</span><span class="hh">${lock ? I.lock.replace('<svg', '<svg width="14" height="14" style="vertical-align:-2px;color:var(--vac)"') : s.hours ? s.hours + ' h' : ''}</span></button>`;
+    return `<button class="yrow${m === t.slice(0, 7) ? ' cur' : ''}" data-act="month" data-m="${m}"><span class="mn">${MONTHS[mm - 1]}</span><span class="rs">${fridaysOf(m).map(ds => miniRing(ds, 32)).join('')}</span><span class="hh">${lock ? '<span class="mst">UZAVR.</span>' : s.hours ? s.hours + ' h' : ''}</span></button>`;
   }).join('');
   const legend = [['oducene', 'Odučené'], ['dovolenka', 'Dovolenka'], ['pn', 'PN / OČR'], ['odpadlo', 'Odpadlo'], ['volno', 'Sviatok'], ['nezadane', 'Nezapísané']].map(([k, l]) => `<span><span class="dot ${ST[k].dot || ''}" style="--c:${ST[k].c}"></span>${l}</span>`).join('') + `<span><span class="dot" style="--c:var(--track)"></span>Ešte len príde</span>`;
   return `<div class="cols"><div>${hero}<div class="legend">${legend}</div></div>
@@ -714,14 +965,17 @@ function openConnect(pending) {
     <div class="sh-foot"><button class="btn" data-act="close">Neskôr</button><button class="btn ink" data-act="saveTok">Prepojiť</button></div>`);
   setTimeout(() => $('#tok')?.focus(), 350);
 }
-const bossUrl = () => location.origin + location.pathname + '?zastupca';
+const bossUrl = () => location.origin + location.pathname;
 function openSettings() {
-  const th = store.get('piatky-theme') || 'auto';
+  const auto = !store.get('piatky-theme');
   openSheet(`${sheetHead('Nastavenia')}
     <div class="grp-h"><span>Vzhľad</span></div>
-    <div class="grp"><div class="segc">${[['auto', 'Systém'], ['light', 'Svetlý'], ['dark', 'Tmavý']].map(([k, l]) => `<button class="${th === k ? 'on' : ''}" data-act="theme" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <div class="grp">
+      <button class="opt" data-act="theme" data-v="auto"><span>Režim podľa systému<small>Svetlý a tmavý režim prepína Mucha v hlavičke</small></span><span style="flex:none;color:${auto ? 'var(--ok)' : 'var(--faint)'}">${auto ? I.ok : ''}</span></button>
+      ${inSeason() ? `<button class="opt" data-act="xmasToggle"><span>Vianočná výzdoba<small>Sneh, svetielka, veniec · do 6. januára</small></span><span style="flex:none;font-weight:700;color:${XM ? 'var(--ok-text)' : 'var(--muted)'}">${XM ? 'Zapnutá' : 'Vypnutá'}</span></button>` : ''}
+    </div>
     ${BOSS ? '' : `<div class="grp-h"><span>Zástupca</span></div>
-    <div class="grp"><button class="opt" data-act="bossLink"><span>Poslať odkaz zástupcovi<small>Prehľad len na čítanie</small></span>${I.share}</button></div>
+    <div class="grp"><button class="opt" data-act="bossLink"><span>Poslať odkaz zástupcovi<small>Uvidí to isté, zapisovať môže len prepojené zariadenie</small></span>${I.share}</button></div>
     <div class="grp-h"><span>Toto zariadenie</span></div>
     <div class="grp">${token ? `<div class="opt"><span>Prepojené na zápis</span><span style="flex:none;color:var(--ok)">${I.ok}</span></div><button class="opt" data-act="disconnect"><span style="color:var(--sick)">Odpojiť zariadenie</span></button>` : `<button class="opt" data-act="connect"><span>Prepojiť na zápis</span>${I.chev}</button>`}</div>`}
     <div class="grp"><a class="opt" href="https://github.com/${CFG.owner}/${CFG.repo}/commits/${CFG.branch}/${CFG.path}" target="_blank" rel="noopener"><span>História zmien<small>${data.upravene ? 'Posledná ' + new Date(data.upravene).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Zatiaľ bez zápisov'}</small></span>${I.chev}</a></div>`);
@@ -756,12 +1010,15 @@ async function flush() {
       if (p.status === 409 || p.status === 422) continue;
       if (p.status === 403 || p.status === 404) throw new Error('kód nemá právo zápisu – vytvor nový s public_repo');
       if (!p.ok) throw new Error(`chyba ${p.status}`);
-      store.set(PENDING, null); data = remote; render();
+      store.set(PENDING, null); store.set('piatky-err', null); data = remote; render();
       toast('Uložené ✓');
       return true;
     }
     throw new Error('konflikt, skús znova');
-  } catch (e) { toast(`Neuložené: ${e.message}`, 6000); return false; }
+  } catch (e) {
+    const msg = e.message === 'Failed to fetch' ? 'Bez pripojenia – odošle sa, keď budeš online.' : e.message.charAt(0).toUpperCase() + e.message.slice(1) + '.';
+    store.set('piatky-err', msg); renderPending(); toast('Neuložené – Mucha to podrží, kým sa to nepodarí', 4000); return false;
+  }
 }
 
 /* ---------- exports ---------- */
@@ -773,14 +1030,31 @@ function csv(list, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function printSheet() {
-  const list = fridaysOf(month), s = stats(list), [y, m] = month.split('-').map(Number);
-  const rows = list.map(ds => { const x = info(ds); return `<tr><td>${dm(ds)}${y}</td><td>${ST[x.st].label}${x.label ? ' – ' + esc(x.label) : ''}</td><td>${esc(times(x.e))}</td><td class="n">${x.hours || ''}</td><td>${x.lessons.join(', ')}</td><td>${esc(x.e?.pozn || '')}</td></tr>`; }).join('');
-  $('#print').innerHTML = `<h1>Výkaz odučených hodín – ${MONTHS[m - 1]} ${y}</h1>
-    <div class="meta">${esc(data.ucitel)} · školský rok ${esc(data.skolskyRok)} · piatok ${data.rozvrh[0].od}–${lastEnd()}, ${data.rozvrh.length} vyučovacích hodín</div>
-    <table><thead><tr><th>Dátum</th><th>Stav</th><th>Príchod – odchod</th><th>Hodiny</th><th>Čísla hodín</th><th>Poznámka</th></tr></thead><tbody>${rows}</tbody>
-    <tfoot><tr><th>Spolu</th><th>${s.taught} z ${s.planned} piatkov</th><th></th><th class="n">${s.hours}</th><th colspan="2"></th></tr></tfoot></table>
-    <p>${payText(s, month, false)}</p>
-    <div class="sig"><div>Dátum a podpis učiteľa</div><div>Dátum a podpis zástupcu</div></div>`;
+  const list = fridaysOf(month), s = stats(list), [y, m] = month.split('-').map(Number), lock = data.uzavrete[month];
+  const rows = list.map(ds => {
+    const x = info(ds), off = !(x.st === 'oducene' || x.st === 'ciastocne');
+    return `<tr class="${off ? 'off' : ''}"><td><b>${dm(ds)}${y}</b></td><td>${ST[x.st].label}${x.label ? `<br><small>${esc(x.label)}</small>` : ''}</td><td>${esc(x.e?.prichod || '–')}</td><td>${esc(x.e?.odchod || '–')}</td><td class="n"><b>${x.hours || '–'}</b>${x.extra ? `<br><small>z toho ${x.extra} navyše</small>` : ''}</td><td>${x.lessons.length && x.lessons.length < data.rozvrh.length ? x.lessons.join(', ') : x.lessons.length ? 'všetky' : '–'}</td><td>${esc(x.e?.pozn || '').replace(/\n/g, '<br>')}</td></tr>`;
+  }).join('');
+  const subj = Object.entries(s.subj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${v}</td></tr>`).join('') + (s.extra ? `<tr><td>Navyše / suplovanie</td><td class="n">${s.extra}</td></tr>` : '');
+  const box = (v, l, hl) => `<div class="${hl ? 'hl' : ''}"><b>${v}</b><span>${l}</span></div>`;
+  const now = new Date();
+  $('#print').innerHTML = `<div class="doc">
+    <header><div><div class="k">VÝKAZ ODUČENÝCH VYUČOVACÍCH HODÍN</div><h1>${MONTHS[m - 1]} ${y}</h1></div>
+      <div class="brand">${ring(Array.from({ length: 7 }, () => ({ c: '#1E9E5A' })), { size: 22 }).replace('class="ring', 'style="transform:rotate(-90deg)" class="ringp')} Piatky${lock ? ` &nbsp;<span class="stampP">UZAVRETÉ ${dm(lock)}</span>` : ''}</div></header>
+    <div class="meta">
+      <div><span>Učiteľ</span><b>${esc(data.ucitel)}</b></div>
+      <div><span>Školský rok</span><b>${esc(data.skolskyRok)}</b></div>
+      <div><span>Rozsah</span><b>piatok ${data.rozvrh[0].od}–${lastEnd()}, ${data.rozvrh.length} h</b></div>
+      <div><span>Učebňa</span><b>${esc(data.ucebna || '–')}</b></div>
+    </div>
+    <table><thead><tr><th>Dátum</th><th>Stav</th><th>Príchod</th><th>Odchod</th><th class="n">Hodiny</th><th>Hodiny č.</th><th>Poznámka</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr><td>Spolu</td><td>${s.taught} z ${s.planned} piatkov</td><td></td><td></td><td class="n">${s.hours}</td><td colspan="2"></td></tr></tfoot></table>
+    <div class="sum">${box(`${s.taught}/${s.planned}`, 'odučené piatky')}${box(s.hours, 'vyučovacie hodiny', true)}${box(s.dovolenka, 'dovolenka')}${box(s.pn, 'PN / OČR')}${box(s.odpadlo, 'odpadlo (škola)')}${box(s.volno, 'sviatky / prázdniny')}</div>
+    ${subj ? `<table class="subj"><thead><tr><th>Predmet</th><th class="n">Hodiny</th></tr></thead><tbody>${subj}</tbody></table>` : ''}
+    <div class="sig"><div><b>Vypracoval</b>${esc(data.ucitel)} · dátum a podpis</div><div><b>Schválil</b>zástupca riaditeľa · dátum a podpis</div></div>
+    <footer><span>Vygenerované v appke Piatky ${now.getDate()}. ${now.getMonth() + 1}. ${now.getFullYear()} o ${pad(now.getHours())}:${pad(now.getMinutes())}</span><span>${lock ? `Mesiac uzavretý ${dm(lock)}${parse(lock).getFullYear()}` : 'Mesiac nie je uzavretý'}</span></footer>
+  </div>`;
   window.print();
 }
 
@@ -826,7 +1100,22 @@ document.addEventListener('click', async ev => {
     case 'settings': openSettings(); break;
     case 'connect': openConnect(false); break;
     case 'disconnect': token = null; store.set('piatky-token', null); closeSheet(); toast('Zariadenie odpojené'); break;
-    case 'theme': { const v = b.dataset.v; store.set('piatky-theme', v === 'auto' ? null : v); applyTheme(); openSettings(); break; }
+    case 'theme': { store.set('piatky-theme', null); applyTheme(); openSettings(); toast('Režim sa riadi systémom'); break; }
+    case 'themeFly': {
+      const nt = effTheme() === 'dark' ? 'light' : 'dark';
+      const fly = b.querySelector('.mtg-fly'), tr = b.querySelector('.mtg-trail');
+      if (!REDUCED()) {
+        fly.classList.remove('goN', 'goD', 'flying'); tr.classList.remove('show'); void fly.offsetWidth;
+        tr.setAttribute('d', nt === 'dark' ? 'M22 18 C 26 4 44 0 56 12 C 64 20 56 28 50 22 C 44 16 58 10 66 18' : 'M66 18 C 62 4 44 0 32 12 C 24 20 32 28 38 22 C 44 16 30 10 22 18');
+        fly.classList.add(nt === 'dark' ? 'goN' : 'goD', 'flying'); tr.classList.add('show');
+        setTimeout(() => { fly.classList.remove('goN', 'goD', 'flying'); tr.classList.remove('show'); }, 1150);
+      }
+      store.set('piatky-theme', nt); applyTheme(); navigator.vibrate?.(10);
+      break;
+    }
+    case 'xmasToggle': store.set('piatky-xmas', XM ? 'off' : null); location.reload(); break;
+    case 'retry': store.set('piatky-err', 'Odosiela sa…'); renderPending(); await flush(); break;
+    case 'reload': location.reload(); break;
     case 'bossLink': shareBoss(); break;
     case 'arrive': case 'quick': await doAction(a, ds, b); break;
     case 'bulk': {
@@ -854,6 +1143,7 @@ document.addEventListener('click', async ev => {
       break;
     }
     case 'lockShare': {
+      stampNew = month;
       const ok = await commit([{ t: 'lock', m: month, v: todayIso() }], `${month}: mesiac uzavretý`);
       confetti(); if (ok !== false) setTimeout(shareBoss, 600);
       break;
@@ -943,11 +1233,39 @@ function pickMonth() {
   const cur = todayIso().slice(0, 7);
   return ms.includes(cur) ? cur : cur < ms[0] ? ms[0] : ms.at(-1);
 }
+function buildScene() {
+  if (!XM) return;
+  document.body.classList.add('xmas');
+  const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+  let sn = '';
+  for (let i = 0; i < 30; i++) { const s = 3 + rnd(i, 1) * 5, d = 9 + rnd(i, 2) * 10; sn += `<span style="left:${(rnd(i, 3) * 100).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;opacity:${(.4 + rnd(i, 4) * .5).toFixed(2)};animation-duration:${d.toFixed(1)}s;animation-delay:-${(rnd(i, 5) * d).toFixed(1)}s"></span>`; }
+  for (let i = 0; i < 6; i++) { const s = 12 + rnd(i, 7) * 10, d = 16 + rnd(i, 8) * 10; sn += `<svg width="${s.toFixed(0)}" height="${s.toFixed(0)}" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" style="left:${(rnd(i, 9) * 92).toFixed(1)}%;opacity:${(.45 + rnd(i, 10) * .4).toFixed(2)};animation-duration:${d.toFixed(1)}s;animation-delay:-${(rnd(i, 11) * d).toFixed(1)}s"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5M3.3 7l.9 3.4M3.3 7l3.4-.9M20.7 17l-.9-3.4M20.7 17l-3.4.9M3.3 17l3.4.9M3.3 17l.9-3.4M20.7 7l-3.4-.9M20.7 7l-.9 3.4"/></svg>`; }
+  $('#snow').innerHTML = sn;
+  const trees = [[22, 206], [58, 200], [96, 198], [262, 200], [300, 198], [342, 200], [374, 204]].map(([x, y], i) => `<g transform="translate(${x} ${y}) scale(${(.8 + rnd(i, 12) * .6).toFixed(2)})"><path d="M0 -30 L10 -12 H5 L13 0 H-13 L-5 -12 H-10 Z" style="fill:var(--tree)"/><path d="M0 -30 L4.5 -22 L-4.5 -22 Z" style="fill:var(--cap)"/></g>`).join('');
+  $('#mountains').innerHTML = `<svg viewBox="0 0 390 230" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 110 L40 82 L70 98 L112 40 L142 74 L172 60 L212 16 L252 70 L286 50 L322 84 L356 52 L390 74 L390 230 L0 230 Z" style="fill:var(--mt1)"/>
+    <path d="M112 40 L99 56 L105 54 L111 61 L117 53 L125 58 Z M212 16 L197 34 L204 31 L211 39 L218 30 L227 36 Z M356 52 L345 65 L351 63 L356 69 L361 62 L368 65 Z M40 82 L32 90 L38 89 L42 93 L47 88 Z" style="fill:var(--cap)"/>
+    <path d="M0 146 L46 110 L86 134 L138 90 L184 128 L232 98 L278 132 L324 102 L362 130 L390 118 L390 230 L0 230 Z" style="fill:var(--mt2)"/>
+    <path d="M138 90 L124 106 L131 104 L138 112 L145 103 L153 108 Z M232 98 L219 113 L226 111 L232 118 L239 110 L246 114 Z M324 102 L312 116 L318 114 L324 121 L330 113 L337 117 Z M46 110 L36 121 L42 119 L47 125 L52 118 L58 121 Z" style="fill:var(--cap)"/>
+    <path d="M0 176 Q 100 148 200 170 T 390 164 L390 230 L0 230 Z" style="fill:var(--mt3)"/>
+    <g transform="translate(0 -30)">${trees}</g></svg>`;
+  const cols = ['#E8B53C', '#C8323F', '#2E8B57', '#3A7BD5'];
+  let b = '';
+  for (let j = 0; j < 14; j++) {
+    const x = 14 + j * 30, y = 20 + Math.sin(j * 1.1) * 5 + 8, c = cols[j % 4];
+    b += `<g class="twk" style="animation-delay:-${(j * .37).toFixed(2)}s"><rect x="${x - 3}" y="${y}" width="6" height="5" rx="1.5" style="fill:var(--wire)"/><ellipse cx="${x}" cy="${y + 10}" rx="6" ry="8.5" fill="${c}" style="filter:drop-shadow(0 0 6px ${c})"/><ellipse cx="${x - 2}" cy="${y + 7}" rx="1.6" ry="2.6" fill="#fff" opacity=".75"/></g>`;
+  }
+  $('#garland').innerHTML = `<svg width="100%" height="64" viewBox="0 0 420 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-10 8 Q 30 44 70 20 T 150 20 T 230 20 T 310 20 T 390 20 T 440 12" fill="none" style="stroke:var(--wire)" stroke-width="2"/>${b}</svg>`;
+}
 async function boot() {
+  buildScene();
+  $('#main').innerHTML = `<div class="mload"><div class="orb"><div>${mucha({ size: 30, cls: 'flying' })}</div></div>Mucha nesie údaje…</div>`;
   try {
     data = await loadData(); buildFridays(); month = pickMonth(); render();
     if (!BOSS && token) flush();
-  } catch (e) { $('#main').innerHTML = `<div class="card empty">Nepodarilo sa načítať údaje (${esc(e.message)}).</div>`; }
+  } catch (e) {
+    $('#main').innerHTML = `<div class="card mstate"><div class="upside">${mucha({ size: 64 })}</div><b>Údaje sa nepodarilo načítať</b><small>${esc(e.message === 'Failed to fetch' ? 'Skontroluj pripojenie na internet.' : e.message)}</small><button class="btn ink" data-act="reload">Skúsiť znova</button></div>`;
+  }
 }
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState !== 'visible' || !data || $('#sheet').classList.contains('on')) return;
